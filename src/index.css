@@ -1,0 +1,675 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* Import unified design system - MUST be first */
+@import './styles/unified-design-system.css';
+
+/* Import responsive sizing system - CRITICAL for proper element sizing */
+@import './styles/responsive-sizing-system.css';
+
+/* Import element sizing fixes - CRITICAL for fixing oversized elements */
+@import './styles/element-sizing-fixes.css';
+
+/* Import visual clarity fixes - CRITICAL for customer experience */
+@import './styles/visual-clarity-fixes.css';
+
+/* Import unified color system - PRIORITY for consistency */
+@import './styles/unified-color-system.css';
+
+/* Import existing custom styles */
+@import './styles/design-system.css';
+@import './styles/dashboard-enhancements.css';
+@import './styles/animations.css';
+@import './styles/returns-management.css';
+@import './styles/layout-enhancements.css';
+@import './styles/page-enhancements.css';
+
+/* Tailwind imports */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced Base Styles - Unified with Design System */
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-variation-settings: 'opsz' 32;
+    font-size: var(--hd-text-base);
+    line-height: var(--hd-leading-normal);
+    color: var(--hd-text-primary);
+    background-color: var(--hd-bg-primary);
+    transition: background-color var(--hd-transition-normal), color var(--hd-transition-normal);
+  }
+  
+  /* Unified heading styles */
+  h1 { @apply hd-heading-1; }
+  h2 { @apply hd-heading-2; }
+  h3 { @apply hd-heading-3; }
+  h4 { @apply hd-heading-4; }
+  h5 { @apply hd-heading-5; }
+  h6 { @apply hd-heading-6; }
+  
+  /* Unified text styles */
+  p { @apply hd-body; }
+  small { @apply hd-body-small; }
+  
+  /* Unified link styles */
+  a {
+    color: var(--hd-primary-600);
+    text-decoration: none;
+    transition: var(--hd-transition-fast);
+  }
+  
+  a:hover {
+    color: var(--hd-primary-700);
+    text-decoration: underline;
+  }
+  
+  .dark a {
+    color: var(--hd-primary-400);
+  }
+  
+  .dark a:hover {
+    color: var(--hd-primary-300);
+  }
+}
+
+/* Enhanced Component Styles - Unified Design System Integration */
+@layer components {
+  /* Enhanced Card Styles using unified system */
+  .enhanced-card {
+    @apply hd-card hd-p-6 hd-shadow-lg hd-transition-all hd-hover-lift;
+    background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,1));
+  }
+  
+  .dark .enhanced-card {
+    background: linear-gradient(145deg, rgba(30,41,59,0.95), rgba(30,41,59,1));
+  }
+  
+  /* Enhanced Button Styles using unified system */
+  .btn-enhanced {
+    @apply hd-btn hd-font-medium;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.025em;
+  }
+  
+  .btn-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-enhanced:hover::before {
+    left: 100%;
+  }
+  
+  /* Unified primary button */
+  .btn-primary-unified {
+    @apply hd-btn-primary hd-shadow-md;
+  }
+  
+  /* Unified secondary button */
+  .btn-secondary-unified {
+    @apply hd-btn-secondary hd-shadow-sm;
+  }
+  
+  /* Enhanced Navigation using unified system */
+  .nav-enhanced {
+    @apply hd-nav-item;
+    position: relative;
+  }
+  
+  .nav-enhanced::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--hd-primary-500), var(--hd-secondary-500));
+    transition: width var(--hd-transition-normal);
+  }
+  
+  .nav-enhanced:hover::after,
+  .nav-enhanced.active::after {
+    width: 100%;
+  }
+  
+  /* Enhanced Status Indicators using unified system */
+  .status-enhanced {
+    @apply hd-status;
+    position: relative;
+  }
+  
+  .status-enhanced::before {
+    content: '';
+    position: absolute;
+    left: var(--hd-space-2);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  
+  .status-success::before {
+    background: var(--hd-success-500);
+  }
+  
+  .status-warning::before {
+    background: var(--hd-warning-500);
+  }
+  
+  .status-error::before {
+    background: var(--hd-danger-500);
+  }
+  
+  /* Enhanced Form Elements using unified system */
+  .form-enhanced {
+    @apply hd-input;
+    position: relative;
+  }
+  
+  .form-enhanced:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  }
+  
+  /* Unified form group */
+  .form-group-unified {
+    @apply hd-form-group;
+  }
+  
+  /* Unified form label */
+  .form-label-unified {
+    @apply hd-form-label;
+  }
+  
+  /* Unified form error */
+  .form-error-unified {
+    @apply hd-form-error;
+  }
+  
+  /* Enhanced Sidebar */
+  .sidebar-enhanced {
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.95) 0%,
+      rgba(249,250,251,0.98) 100%);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(229, 231, 235, 0.8);
+  }
+  
+  .dark .sidebar-enhanced {
+    background: linear-gradient(180deg,
+      rgba(15,23,42,0.95) 0%,
+      rgba(30,41,59,0.98) 100%);
+    border-right-color: rgba(71, 85, 105, 0.8);
+  }
+  
+  /* Enhanced Topbar */
+  .topbar-enhanced {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+  }
+  
+  .dark .topbar-enhanced {
+    background: rgba(15, 23, 42, 0.8);
+    border-bottom-color: rgba(71, 85, 105, 0.6);
+  }
+}
+
+/* Enhanced Utility Classes */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .glass-effect {
+    @apply hd-glass;
+  }
+  
+  .gradient-text {
+    @apply hd-text-gradient;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  .dark .focus-ring {
+    @apply focus:ring-offset-gray-800;
+  }
+}
+
+/* Enhanced Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px rgba(59, 130, 246, 0.4); }
+  to { box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--hd-gray-100);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--hd-dark-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hd-gray-400), var(--hd-gray-500));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--hd-gray-500), var(--hd-gray-600));
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hd-dark-border), var(--hd-dark-surface-hover));
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--hd-primary-900);
+}
+
+.dark ::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: var(--hd-primary-100);
+}
+
+/* Enhanced Focus Styles */
+*:focus-visible {
+  outline: 2px solid var(--hd-primary-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Print Optimizations */
+@media print {
+  .sidebar-enhanced,
+  .topbar-enhanced {
+    display: none !important;
+  }
+  
+  .enhanced-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* CSS Variables for theme colors - Integrated with unified design system */
+:root {
+  --color-primary: 59 130 246;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 219 234 254;
+  --color-accent: 59 130 246;
+}
+
+.dark {
+  --color-primary: 59 130 246;
+  --color-primary-foreground: 30 58 138;
+  --color-secondary: 30 58 138;
+  --color-accent: 37 99 235;
+}
+
+/* Ensure unified design system dark mode compatibility */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Global styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(59 130 246);
+  outline-offset: 2px;
+}
+
+/* Enhanced custom scrollbar - unified with design system */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--hd-gray-100);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--hd-dark-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hd-gray-400), var(--hd-gray-500));
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hd-dark-border), var(--hd-dark-surface-hover));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--hd-gray-500), var(--hd-gray-600));
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--hd-dark-surface-hover), var(--hd-dark-text-secondary));
+}
+
+/* Selection styles */
+::selection {
+  background-color: rgb(219 234 254);
+  color: rgb(30 58 138);
+}
+
+.dark ::selection {
+  background-color: rgb(30 58 138);
+  color: rgb(219 234 254);
+}
+
+::-moz-selection {
+  background-color: rgb(219 234 254);
+  color: rgb(30 58 138);
+}
+
+.dark ::-moz-selection {
+  background-color: rgb(30 58 138);
+  color: rgb(219 234 254);
+}
+
+/* Enhanced backdrop-blur support */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Improved focus styles for better accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800;
+}
+
+/* Loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #f9fafb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+.dark .loading-skeleton {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Enhanced transitions */
+.transition-all-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-transform-smooth {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass morphism effects */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animation utilities */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* Custom utilities */
+.text-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dark .text-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .dark body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .focus-ring {
+    @apply focus:ring-4;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* Ensure proper dark mode transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* ===== TARGETED VISUAL CLARITY FIXES ===== */
+/* Remove blur effects that cause poor readability */
+
+/* Remove excessive backdrop blur from glass effects */
+.glass,
+.hd-glass,
+.glass-effect,
+[class*="glass"],
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Ensure sidebar and topbar are clear */
+.sidebar-enhanced,
+.topbar-enhanced {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Remove text shadows that reduce readability */
+.text-shadow {
+  text-shadow: none !important;
+}
+
+/* Ensure proper contrast for cards */
+.enhanced-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(229, 231, 235, 0.3) !important;
+}
+
+.dark .enhanced-card {
+  background: rgba(30, 41, 59, 0.98) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+}
+
+/* Ensure buttons maintain clarity */
+.btn-enhanced::before {
+  display: none !important;
+}
+
+/* Remove excessive blur from hover effects */
+.hover-lift:hover {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

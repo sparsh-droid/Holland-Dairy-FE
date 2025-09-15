@@ -1,0 +1,536 @@
+/* Holland Dairy ERP - Element Sizing Fixes */
+/* Global overrides to fix oversized icons, text, and UI elements */
+
+/* ===== GLOBAL ICON SIZE FIXES ===== */
+
+/* Fix oversized Lucide React icons - AGGRESSIVE GLOBAL FIX */
+.lucide,
+.lucide-icon,
+[data-lucide],
+svg.lucide,
+svg[data-lucide] {
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  max-width: 1.25rem !important;
+  max-height: 1.25rem !important;
+  min-width: 1.25rem !important;
+  min-height: 1.25rem !important;
+  stroke-width: 2;
+}
+
+/* Override any Tailwind classes that might be making icons large */
+.h-4, .w-4 { width: 1rem !important; height: 1rem !important; }
+.h-5, .w-5 { width: 1.25rem !important; height: 1.25rem !important; }
+.h-6, .w-6 { width: 1.5rem !important; height: 1.5rem !important; }
+.h-7, .w-7 { width: 1.5rem !important; height: 1.5rem !important; }
+.h-8, .w-8 { width: 1.5rem !important; height: 1.5rem !important; }
+
+/* Specific icon size classes */
+.lucide-xs,
+.icon-xs {
+  width: var(--hd-icon-xs) !important;
+  height: var(--hd-icon-xs) !important;
+}
+
+.lucide-sm,
+.icon-sm {
+  width: var(--hd-icon-sm) !important;
+  height: var(--hd-icon-sm) !important;
+}
+
+.lucide-md,
+.icon-md {
+  width: var(--hd-icon-md) !important;
+  height: var(--hd-icon-md) !important;
+}
+
+.lucide-lg,
+.icon-lg {
+  width: var(--hd-icon-lg) !important;
+  height: var(--hd-icon-lg) !important;
+}
+
+/* Fix icons in buttons */
+button .lucide,
+.btn .lucide,
+.hd-btn .lucide,
+.hd-unified-btn .lucide {
+  width: var(--hd-icon-sm) !important;
+  height: var(--hd-icon-sm) !important;
+}
+
+/* Fix icons in navigation */
+nav .lucide,
+.nav .lucide,
+.sidebar .lucide,
+.hd-nav-item .lucide {
+  width: var(--hd-icon-base) !important;
+  height: var(--hd-icon-base) !important;
+}
+
+/* Fix icons in table actions */
+table .lucide,
+.table .lucide,
+.hd-table .lucide,
+.hd-unified-table .lucide {
+  width: var(--hd-icon-sm) !important;
+  height: var(--hd-icon-sm) !important;
+}
+
+/* Fix icons in cards */
+.card .lucide,
+.hd-card .lucide,
+.hd-unified-card .lucide {
+  width: var(--hd-icon-base) !important;
+  height: var(--hd-icon-base) !important;
+}
+
+/* Fix icons in KPI cards - More aggressive targeting */
+.kpi-card .lucide,
+.hd-kpi-card .lucide,
+.hd-unified-kpi-card .lucide,
+.hd-unified-kpi-card svg,
+.hd-unified-kpi-icon .lucide,
+.hd-unified-kpi-icon svg,
+.hd-unified-kpi-content .lucide,
+.hd-unified-kpi-content svg {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  max-width: 1.5rem !important;
+  max-height: 1.5rem !important;
+  min-width: 1.5rem !important;
+  min-height: 1.5rem !important;
+}
+
+/* Specific targeting for Van Stock page icons */
+[class*="hd-unified-kpi"] .lucide,
+[class*="hd-unified-kpi"] svg {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  max-width: 1.5rem !important;
+  max-height: 1.5rem !important;
+}
+
+/* ===== GLOBAL TEXT SIZE FIXES ===== */
+
+/* Fix oversized headings */
+h1 {
+  font-size: var(--hd-text-3xl) !important;
+  line-height: 1.2 !important;
+}
+
+h2 {
+  font-size: var(--hd-text-2xl) !important;
+  line-height: 1.3 !important;
+}
+
+h3 {
+  font-size: var(--hd-text-xl) !important;
+  line-height: 1.4 !important;
+}
+
+h4 {
+  font-size: var(--hd-text-lg) !important;
+  line-height: 1.4 !important;
+}
+
+h5 {
+  font-size: var(--hd-text-base) !important;
+  line-height: 1.5 !important;
+}
+
+h6 {
+  font-size: var(--hd-text-sm) !important;
+  line-height: 1.5 !important;
+}
+
+/* Fix oversized body text */
+p {
+  font-size: var(--hd-text-base) !important;
+  line-height: 1.6 !important;
+}
+
+/* Fix oversized labels */
+label {
+  font-size: var(--hd-text-sm) !important;
+  line-height: 1.4 !important;
+}
+
+/* Fix oversized button text */
+button,
+.btn,
+.hd-btn,
+.hd-unified-btn {
+  font-size: var(--hd-text-sm) !important;
+  line-height: 1 !important;
+}
+
+/* Fix oversized input text */
+input,
+textarea,
+select,
+.input,
+.hd-input,
+.hd-unified-form-input {
+  font-size: var(--hd-text-sm) !important;
+  line-height: 1.4 !important;
+}
+
+/* Fix oversized table text */
+table,
+.table,
+.hd-table,
+.hd-unified-table {
+  font-size: var(--hd-text-sm) !important;
+}
+
+table th,
+.table th,
+.hd-table th,
+.hd-unified-table th {
+  font-size: var(--hd-text-xs) !important;
+  line-height: 1.4 !important;
+}
+
+table td,
+.table td,
+.hd-table td,
+.hd-unified-table td {
+  font-size: var(--hd-text-sm) !important;
+  line-height: 1.5 !important;
+}
+
+/* ===== GLOBAL COMPONENT SIZE FIXES ===== */
+
+/* Fix oversized badges */
+.badge,
+.hd-badge,
+.hd-unified-badge,
+.hd-status {
+  font-size: var(--hd-text-xs) !important;
+  padding: 2px 8px !important;
+  line-height: 1.2 !important;
+  height: auto !important;
+  min-height: var(--hd-badge-height) !important;
+}
+
+/* Fix oversized avatars */
+.avatar,
+.hd-avatar,
+.profile-avatar {
+  width: var(--hd-avatar-base) !important;
+  height: var(--hd-avatar-base) !important;
+  font-size: calc(var(--hd-avatar-base) * 0.4) !important;
+}
+
+/* Fix oversized checkboxes and radios */
+input[type="checkbox"],
+input[type="radio"],
+.checkbox,
+.radio {
+  width: var(--hd-checkbox-size) !important;
+  height: var(--hd-checkbox-size) !important;
+}
+
+/* Fix oversized form elements */
+.form-group,
+.hd-form-group {
+  margin-bottom: 16px !important;
+}
+
+.form-label,
+.hd-form-label,
+.hd-unified-form-label {
+  font-size: var(--hd-text-sm) !important;
+  margin-bottom: 6px !important;
+}
+
+.form-error,
+.hd-form-error {
+  font-size: var(--hd-text-xs) !important;
+  margin-top: 4px !important;
+}
+
+.form-help,
+.hd-form-help {
+  font-size: var(--hd-text-xs) !important;
+  margin-top: 4px !important;
+}
+
+/* ===== SPECIFIC COMPONENT FIXES ===== */
+
+/* Fix Dashboard KPI cards */
+.dashboard-kpi-card .value,
+.kpi-value,
+.metric-value {
+  font-size: var(--hd-text-2xl) !important;
+  line-height: 1.2 !important;
+}
+
+.dashboard-kpi-card .label,
+.kpi-label,
+.metric-label {
+  font-size: var(--hd-text-sm) !important;
+  line-height: 1.4 !important;
+}
+
+/* Fix sidebar elements */
+.sidebar-item,
+.nav-item {
+  font-size: var(--hd-text-sm) !important;
+  padding: 8px 12px !important;
+}
+
+.sidebar-icon,
+.nav-icon {
+  width: var(--hd-icon-base) !important;
+  height: var(--hd-icon-base) !important;
+}
+
+/* Fix modal elements */
+.modal-title,
+.dialog-title {
+  font-size: var(--hd-text-xl) !important;
+  line-height: 1.3 !important;
+}
+
+.modal-body,
+.dialog-body {
+  font-size: var(--hd-text-base) !important;
+  line-height: 1.5 !important;
+}
+
+/* Fix dropdown elements */
+.dropdown-item,
+.menu-item {
+  font-size: var(--hd-text-sm) !important;
+  padding: 8px 12px !important;
+}
+
+/* Fix tooltip elements */
+.tooltip,
+.popover {
+  font-size: var(--hd-text-xs) !important;
+  line-height: 1.4 !important;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  /* Further reduce sizes on mobile */
+  .lucide,
+  .lucide-icon,
+  [data-lucide] {
+    width: var(--hd-icon-sm) !important;
+    height: var(--hd-icon-sm) !important;
+  }
+  
+  h1 {
+    font-size: var(--hd-text-2xl) !important;
+  }
+  
+  h2 {
+    font-size: var(--hd-text-xl) !important;
+  }
+  
+  h3 {
+    font-size: var(--hd-text-lg) !important;
+  }
+  
+  .dashboard-kpi-card .value,
+  .kpi-value,
+  .metric-value {
+    font-size: var(--hd-text-xl) !important;
+  }
+  
+  .avatar,
+  .hd-avatar,
+  .profile-avatar {
+    width: var(--hd-avatar-sm) !important;
+    height: var(--hd-avatar-sm) !important;
+    font-size: calc(var(--hd-avatar-sm) * 0.4) !important;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .lucide,
+  .lucide-icon,
+  [data-lucide] {
+    width: var(--hd-icon-base) !important;
+    height: var(--hd-icon-base) !important;
+  }
+}
+
+/* ===== SPECIFIC FRAMEWORK OVERRIDES ===== */
+
+/* React component overrides */
+.react-component .lucide {
+  width: var(--hd-icon-base) !important;
+  height: var(--hd-icon-base) !important;
+}
+
+/* Tailwind CSS overrides */
+.w-6,
+.h-6 {
+  width: var(--hd-icon-md) !important;
+  height: var(--hd-icon-md) !important;
+}
+
+.w-5,
+.h-5 {
+  width: var(--hd-icon-base) !important;
+  height: var(--hd-icon-base) !important;
+}
+
+.w-4,
+.h-4 {
+  width: var(--hd-icon-sm) !important;
+  height: var(--hd-icon-sm) !important;
+}
+
+.text-3xl {
+  font-size: var(--hd-text-2xl) !important;
+}
+
+.text-2xl {
+  font-size: var(--hd-text-xl) !important;
+}
+
+.text-xl {
+  font-size: var(--hd-text-lg) !important;
+}
+
+.text-lg {
+  font-size: var(--hd-text-base) !important;
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+
+/* Ensure minimum touch targets on mobile */
+@media (max-width: 640px) {
+  button,
+  .btn,
+  .hd-btn,
+  .hd-unified-btn,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .lucide,
+  .lucide-icon,
+  [data-lucide] {
+    stroke-width: 2.5 !important;
+  }
+}
+
+/* Reduced motion adjustments */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== PRINT OPTIMIZATIONS ===== */
+@media print {
+  .lucide,
+  .lucide-icon,
+  [data-lucide] {
+    width: 16px !important;
+    height: 16px !important;
+    stroke-width: 2 !important;
+  }
+  
+  h1 {
+    font-size: 24px !important;
+  }
+  
+  h2 {
+    font-size: 20px !important;
+  }
+  
+  h3 {
+    font-size: 18px !important;
+  }
+  
+  p,
+  td,
+  th {
+    font-size: 12px !important;
+  }
+}
+
+/* ===== UTILITY CLASSES FOR MANUAL OVERRIDES ===== */
+
+/* Force specific icon sizes when needed */
+.force-icon-xs {
+  width: var(--hd-icon-xs) !important;
+  height: var(--hd-icon-xs) !important;
+}
+
+.force-icon-sm {
+  width: var(--hd-icon-sm) !important;
+  height: var(--hd-icon-sm) !important;
+}
+
+.force-icon-base {
+  width: var(--hd-icon-base) !important;
+  height: var(--hd-icon-base) !important;
+}
+
+.force-icon-md {
+  width: var(--hd-icon-md) !important;
+  height: var(--hd-icon-md) !important;
+}
+
+.force-icon-lg {
+  width: var(--hd-icon-lg) !important;
+  height: var(--hd-icon-lg) !important;
+}
+
+/* Force specific text sizes when needed */
+.force-text-xs {
+  font-size: var(--hd-text-xs) !important;
+}
+
+.force-text-sm {
+  font-size: var(--hd-text-sm) !important;
+}
+
+.force-text-base {
+  font-size: var(--hd-text-base) !important;
+}
+
+.force-text-lg {
+  font-size: var(--hd-text-lg) !important;
+}
+
+.force-text-xl {
+  font-size: var(--hd-text-xl) !important;
+}
+
+/* Force specific component sizes when needed */
+.force-avatar-sm {
+  width: var(--hd-avatar-sm) !important;
+  height: var(--hd-avatar-sm) !important;
+  font-size: calc(var(--hd-avatar-sm) * 0.4) !important;
+}
+
+.force-avatar-base {
+  width: var(--hd-avatar-base) !important;
+  height: var(--hd-avatar-base) !important;
+  font-size: calc(var(--hd-avatar-base) * 0.4) !important;
+}
+
+.force-avatar-lg {
+  width: var(--hd-avatar-lg) !important;
+  height: var(--hd-avatar-lg) !important;
+  font-size: calc(var(--hd-avatar-lg) * 0.4) !important;
+}

@@ -1,0 +1,491 @@
+/* Holland Dairy ERP - Visual Clarity Fixes */
+/* Critical fixes for blurry content and poor readability from customer perspective */
+
+/* ===== REMOVE EXCESSIVE BLUR EFFECTS ===== */
+
+/* Fix blurry main content area */
+.main-content,
+.page-content,
+.content-area,
+main {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+.dark .main-content,
+.dark .page-content,
+.dark .content-area,
+.dark main {
+  background: rgba(15, 23, 42, 1) !important;
+}
+
+/* Remove excessive blur from cards and containers */
+.card,
+.hd-card,
+.hd-unified-card,
+.container,
+.content-container {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Fix glass effects that cause blur */
+.glass,
+.hd-glass,
+.glass-effect {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(229, 231, 235, 0.8) !important;
+}
+
+.dark .glass,
+.dark .hd-glass,
+.dark .glass-effect {
+  background: rgba(30, 41, 59, 0.95) !important;
+  border: 1px solid rgba(71, 85, 105, 0.8) !important;
+}
+
+/* ===== IMPROVE TEXT CONTRAST AND READABILITY ===== */
+
+/* Enhance text contrast */
+h1, h2, h3, h4, h5, h6 {
+  color: #111827 !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #f9fafb !important;
+}
+
+/* Improve body text readability */
+p, span, div, td, th, label {
+  color: #374151 !important;
+  text-shadow: none !important;
+}
+
+.dark p, .dark span, .dark div, .dark td, .dark th, .dark label {
+  color: #d1d5db !important;
+}
+
+/* Fix secondary text contrast */
+.text-secondary,
+.hd-text-secondary,
+.text-muted {
+  color: #6b7280 !important;
+}
+
+.dark .text-secondary,
+.dark .hd-text-secondary,
+.dark .text-muted {
+  color: #9ca3af !important;
+}
+
+/* ===== ENHANCE CARD AND CONTAINER VISIBILITY ===== */
+
+/* Improve card backgrounds */
+.card,
+.hd-card,
+.hd-unified-card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+.dark .card,
+.dark .hd-card,
+.dark .hd-unified-card {
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Fix KPI cards visibility */
+.kpi-card,
+.hd-kpi-card,
+.hd-unified-kpi-card,
+.dashboard-kpi-card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+.dark .kpi-card,
+.dark .hd-kpi-card,
+.dark .hd-unified-kpi-card,
+.dark .dashboard-kpi-card {
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ===== FIX BUTTON AND INTERACTIVE ELEMENT CLARITY ===== */
+
+/* Improve button visibility */
+.btn,
+.hd-btn,
+.hd-unified-btn,
+button {
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Fix primary button contrast */
+.btn-primary,
+.hd-btn-primary,
+.hd-unified-btn-primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #2563eb !important;
+}
+
+.btn-primary:hover,
+.hd-btn-primary:hover,
+.hd-unified-btn-primary:hover {
+  background: #1d4ed8 !important;
+  border: 1px solid #1d4ed8 !important;
+}
+
+/* Fix secondary button contrast */
+.btn-secondary,
+.hd-btn-secondary,
+.hd-unified-btn-secondary {
+  background: #ffffff !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.dark .btn-secondary,
+.dark .hd-btn-secondary,
+.dark .hd-unified-btn-secondary {
+  background: #374151 !important;
+  color: #f9fafb !important;
+  border: 1px solid #4b5563 !important;
+}
+
+/* ===== IMPROVE INPUT AND FORM ELEMENT CLARITY ===== */
+
+/* Fix input field visibility */
+input,
+textarea,
+select,
+.input,
+.hd-input,
+.hd-unified-form-input {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.dark input,
+.dark textarea,
+.dark select,
+.dark .input,
+.dark .hd-input,
+.dark .hd-unified-form-input {
+  background: #374151 !important;
+  border: 1px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+/* Fix placeholder text visibility */
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af !important;
+  opacity: 1 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* ===== ENHANCE TABLE AND DATA DISPLAY CLARITY ===== */
+
+/* Improve table readability */
+table,
+.table,
+.hd-table,
+.hd-unified-table {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.dark table,
+.dark .table,
+.dark .hd-table,
+.dark .hd-unified-table {
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+}
+
+/* Fix table header visibility */
+table th,
+.table th,
+.hd-table th,
+.hd-unified-table th {
+  background: #f9fafb !important;
+  color: #374151 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  font-weight: 600 !important;
+}
+
+.dark table th,
+.dark .table th,
+.dark .hd-table th,
+.dark .hd-unified-table th {
+  background: #374151 !important;
+  color: #f9fafb !important;
+  border-bottom: 1px solid #4b5563 !important;
+}
+
+/* Fix table cell visibility */
+table td,
+.table td,
+.hd-table td,
+.hd-unified-table td {
+  color: #111827 !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.dark table td,
+.dark .table td,
+.dark .hd-table td,
+.dark .hd-unified-table td {
+  color: #f9fafb !important;
+  border-bottom: 1px solid #4b5563 !important;
+}
+
+/* ===== FIX NAVIGATION AND SIDEBAR CLARITY ===== */
+
+/* Ensure sidebar remains clear */
+.sidebar,
+.nav,
+.navigation {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+.dark .sidebar,
+.dark .nav,
+.dark .navigation {
+  background: #1f2937 !important;
+  border-right: 1px solid #374151 !important;
+}
+
+/* Fix navigation item visibility */
+.nav-item,
+.hd-nav-item,
+.sidebar-item {
+  color: #374151 !important;
+  opacity: 1 !important;
+}
+
+.dark .nav-item,
+.dark .hd-nav-item,
+.dark .sidebar-item {
+  color: #d1d5db !important;
+}
+
+/* Fix active navigation state */
+.nav-item.active,
+.hd-nav-item.active,
+.sidebar-item.active {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-left: 3px solid #2563eb !important;
+}
+
+.dark .nav-item.active,
+.dark .hd-nav-item.active,
+.dark .sidebar-item.active {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #60a5fa !important;
+  border-left: 3px solid #3b82f6 !important;
+}
+
+/* ===== IMPROVE BADGE AND STATUS INDICATOR CLARITY ===== */
+
+/* Fix badge visibility */
+.badge,
+.hd-badge,
+.hd-unified-badge {
+  opacity: 1 !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+/* Fix success badges */
+.badge-success,
+.hd-badge-success,
+.hd-unified-badge-success {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+.dark .badge-success,
+.dark .hd-badge-success,
+.dark .hd-unified-badge-success {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+  border: 1px solid rgba(34, 197, 94, 0.4) !important;
+}
+
+/* Fix error badges */
+.badge-error,
+.hd-badge-error,
+.hd-unified-badge-error {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fecaca !important;
+}
+
+.dark .badge-error,
+.dark .hd-badge-error,
+.dark .hd-unified-badge-error {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+
+/* ===== REMOVE PROBLEMATIC ANIMATIONS AND EFFECTS ===== */
+
+/* Disable blur animations */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform !important;
+}
+
+/* Remove blur from hover effects */
+.hover-blur:hover,
+.hd-hover-blur:hover {
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ===== ACCESSIBILITY AND CONTRAST IMPROVEMENTS ===== */
+
+/* Ensure minimum contrast ratios */
+.text-contrast-high {
+  color: #000000 !important;
+}
+
+.dark .text-contrast-high {
+  color: #ffffff !important;
+}
+
+/* Fix focus states for better visibility */
+*:focus,
+*:focus-visible {
+  outline: 2px solid #2563eb !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+.dark *:focus,
+.dark *:focus-visible {
+  outline: 2px solid #60a5fa !important;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2) !important;
+}
+
+/* ===== RESPONSIVE CLARITY ADJUSTMENTS ===== */
+
+/* Mobile clarity improvements */
+@media (max-width: 640px) {
+  /* Increase contrast on mobile */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700 !important;
+  }
+  
+  /* Remove any remaining blur effects on mobile */
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  /* Ensure cards are fully opaque on mobile */
+  .card,
+  .hd-card,
+  .hd-unified-card {
+    background: #ffffff !important;
+    opacity: 1 !important;
+  }
+  
+  .dark .card,
+  .dark .hd-card,
+  .dark .hd-unified-card {
+    background: #1f2937 !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  /* Maximum contrast for accessibility */
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+  }
+  
+  .card,
+  .hd-card,
+  .hd-unified-card {
+    border: 2px solid #000000 !important;
+  }
+  
+  .dark .card,
+  .dark .hd-card,
+  .dark .hd-unified-card {
+    border: 2px solid #ffffff !important;
+  }
+}
+
+/* Print clarity */
+@media print {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* ===== UTILITY CLASSES FOR MANUAL CLARITY FIXES ===== */
+
+/* Force clear visibility */
+.force-clear {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.force-solid-bg {
+  background: #ffffff !important;
+}
+
+.dark .force-solid-bg {
+  background: #1f2937 !important;
+}
+
+.force-high-contrast {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
+.dark .force-high-contrast {
+  color: #ffffff !important;
+  background: #000000 !important;
+}

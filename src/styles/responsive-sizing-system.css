@@ -1,0 +1,573 @@
+/* Holland Dairy ERP - Responsive Sizing System */
+/* Comprehensive solution for consistent element sizing across all screen sizes */
+
+/* ===== ICON SIZING STANDARDS ===== */
+:root {
+  /* Icon Size Scale - Optimized for readability and visual hierarchy */
+  --hd-icon-xs: 12px;      /* 0.75rem - Very small icons */
+  --hd-icon-sm: 16px;      /* 1rem - Small icons */
+  --hd-icon-base: 20px;    /* 1.25rem - Default icon size */
+  --hd-icon-md: 24px;      /* 1.5rem - Medium icons */
+  --hd-icon-lg: 32px;      /* 2rem - Large icons */
+  --hd-icon-xl: 40px;      /* 2.5rem - Extra large icons */
+  --hd-icon-2xl: 48px;     /* 3rem - Hero icons */
+  
+  /* Text Size Scale - Refined for better hierarchy */
+  --hd-text-2xs: 0.625rem;  /* 10px - Very small text */
+  --hd-text-xs: 0.75rem;    /* 12px - Small text */
+  --hd-text-sm: 0.875rem;   /* 14px - Small text */
+  --hd-text-base: 1rem;     /* 16px - Base text */
+  --hd-text-lg: 1.125rem;   /* 18px - Large text */
+  --hd-text-xl: 1.25rem;    /* 20px - Extra large text */
+  --hd-text-2xl: 1.5rem;    /* 24px - 2x large text */
+  --hd-text-3xl: 1.875rem;  /* 30px - 3x large text */
+  --hd-text-4xl: 2.25rem;   /* 36px - 4x large text */
+  
+  /* Button Size Scale - Consistent padding and heights */
+  --hd-btn-height-xs: 24px;
+  --hd-btn-height-sm: 32px;
+  --hd-btn-height-base: 40px;
+  --hd-btn-height-lg: 48px;
+  --hd-btn-height-xl: 56px;
+  
+  /* Input Size Scale */
+  --hd-input-height-xs: 28px;
+  --hd-input-height-sm: 36px;
+  --hd-input-height-base: 44px;
+  --hd-input-height-lg: 52px;
+  
+  /* Card Padding Scale */
+  --hd-card-padding-xs: 12px;
+  --hd-card-padding-sm: 16px;
+  --hd-card-padding-base: 24px;
+  --hd-card-padding-lg: 32px;
+  
+  /* Avatar/Profile Image Sizes */
+  --hd-avatar-xs: 24px;
+  --hd-avatar-sm: 32px;
+  --hd-avatar-base: 40px;
+  --hd-avatar-lg: 48px;
+  --hd-avatar-xl: 64px;
+  
+  /* Badge/Status Indicator Sizes */
+  --hd-badge-height: 20px;
+  --hd-badge-padding-x: 8px;
+  --hd-badge-font-size: 0.75rem;
+  
+  /* Checkbox/Radio Sizes */
+  --hd-checkbox-size: 16px;
+  --hd-radio-size: 16px;
+  
+  /* Loading Spinner Sizes */
+  --hd-spinner-xs: 16px;
+  --hd-spinner-sm: 20px;
+  --hd-spinner-base: 24px;
+  --hd-spinner-lg: 32px;
+}
+
+/* ===== RESPONSIVE ICON CLASSES ===== */
+.hd-icon {
+  width: var(--hd-icon-base);
+  height: var(--hd-icon-base);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.hd-icon-xs {
+  width: var(--hd-icon-xs);
+  height: var(--hd-icon-xs);
+}
+
+.hd-icon-sm {
+  width: var(--hd-icon-sm);
+  height: var(--hd-icon-sm);
+}
+
+.hd-icon-md {
+  width: var(--hd-icon-md);
+  height: var(--hd-icon-md);
+}
+
+.hd-icon-lg {
+  width: var(--hd-icon-lg);
+  height: var(--hd-icon-lg);
+}
+
+.hd-icon-xl {
+  width: var(--hd-icon-xl);
+  height: var(--hd-icon-xl);
+}
+
+.hd-icon-2xl {
+  width: var(--hd-icon-2xl);
+  height: var(--hd-icon-2xl);
+}
+
+/* ===== RESPONSIVE TEXT SIZING ===== */
+.hd-text-responsive-xs {
+  font-size: var(--hd-text-xs);
+  line-height: 1.4;
+}
+
+.hd-text-responsive-sm {
+  font-size: var(--hd-text-sm);
+  line-height: 1.4;
+}
+
+.hd-text-responsive-base {
+  font-size: var(--hd-text-base);
+  line-height: 1.5;
+}
+
+.hd-text-responsive-lg {
+  font-size: var(--hd-text-lg);
+  line-height: 1.5;
+}
+
+/* ===== RESPONSIVE BUTTON SIZING ===== */
+.hd-btn-responsive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--hd-btn-height-base);
+  padding: 0 16px;
+  font-size: var(--hd-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hd-btn-responsive-xs {
+  height: var(--hd-btn-height-xs);
+  padding: 0 8px;
+  font-size: var(--hd-text-2xs);
+  gap: 4px;
+}
+
+.hd-btn-responsive-sm {
+  height: var(--hd-btn-height-sm);
+  padding: 0 12px;
+  font-size: var(--hd-text-xs);
+  gap: 6px;
+}
+
+.hd-btn-responsive-lg {
+  height: var(--hd-btn-height-lg);
+  padding: 0 24px;
+  font-size: var(--hd-text-base);
+  gap: 10px;
+}
+
+.hd-btn-responsive-xl {
+  height: var(--hd-btn-height-xl);
+  padding: 0 32px;
+  font-size: var(--hd-text-lg);
+  gap: 12px;
+}
+
+/* Icon buttons */
+.hd-btn-icon-responsive {
+  width: var(--hd-btn-height-base);
+  height: var(--hd-btn-height-base);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.hd-btn-icon-responsive-xs {
+  width: var(--hd-btn-height-xs);
+  height: var(--hd-btn-height-xs);
+}
+
+.hd-btn-icon-responsive-sm {
+  width: var(--hd-btn-height-sm);
+  height: var(--hd-btn-height-sm);
+}
+
+.hd-btn-icon-responsive-lg {
+  width: var(--hd-btn-height-lg);
+  height: var(--hd-btn-height-lg);
+}
+
+/* ===== RESPONSIVE INPUT SIZING ===== */
+.hd-input-responsive {
+  width: 100%;
+  height: var(--hd-input-height-base);
+  padding: 0 12px;
+  font-size: var(--hd-text-sm);
+  line-height: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.hd-input-responsive-xs {
+  height: var(--hd-input-height-xs);
+  padding: 0 8px;
+  font-size: var(--hd-text-xs);
+}
+
+.hd-input-responsive-sm {
+  height: var(--hd-input-height-sm);
+  padding: 0 10px;
+  font-size: var(--hd-text-xs);
+}
+
+.hd-input-responsive-lg {
+  height: var(--hd-input-height-lg);
+  padding: 0 16px;
+  font-size: var(--hd-text-base);
+}
+
+/* ===== RESPONSIVE CARD SIZING ===== */
+.hd-card-responsive {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: var(--hd-card-padding-base);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hd-card-responsive-xs {
+  padding: var(--hd-card-padding-xs);
+  border-radius: 8px;
+}
+
+.hd-card-responsive-sm {
+  padding: var(--hd-card-padding-sm);
+  border-radius: 10px;
+}
+
+.hd-card-responsive-lg {
+  padding: var(--hd-card-padding-lg);
+  border-radius: 16px;
+}
+
+/* ===== RESPONSIVE AVATAR SIZING ===== */
+.hd-avatar-responsive {
+  width: var(--hd-avatar-base);
+  height: var(--hd-avatar-base);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: calc(var(--hd-avatar-base) * 0.4);
+  flex-shrink: 0;
+}
+
+.hd-avatar-responsive-xs {
+  width: var(--hd-avatar-xs);
+  height: var(--hd-avatar-xs);
+  font-size: calc(var(--hd-avatar-xs) * 0.4);
+}
+
+.hd-avatar-responsive-sm {
+  width: var(--hd-avatar-sm);
+  height: var(--hd-avatar-sm);
+  font-size: calc(var(--hd-avatar-sm) * 0.4);
+}
+
+.hd-avatar-responsive-lg {
+  width: var(--hd-avatar-lg);
+  height: var(--hd-avatar-lg);
+  font-size: calc(var(--hd-avatar-lg) * 0.4);
+}
+
+.hd-avatar-responsive-xl {
+  width: var(--hd-avatar-xl);
+  height: var(--hd-avatar-xl);
+  font-size: calc(var(--hd-avatar-xl) * 0.4);
+}
+
+/* ===== RESPONSIVE BADGE SIZING ===== */
+.hd-badge-responsive {
+  display: inline-flex;
+  align-items: center;
+  height: var(--hd-badge-height);
+  padding: 0 var(--hd-badge-padding-x);
+  font-size: var(--hd-badge-font-size);
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* ===== RESPONSIVE CHECKBOX/RADIO SIZING ===== */
+.hd-checkbox-responsive,
+.hd-radio-responsive {
+  width: var(--hd-checkbox-size);
+  height: var(--hd-checkbox-size);
+  flex-shrink: 0;
+}
+
+.hd-radio-responsive {
+  border-radius: 50%;
+}
+
+/* ===== RESPONSIVE LOADING SPINNER SIZING ===== */
+.hd-spinner-responsive {
+  width: var(--hd-spinner-base);
+  height: var(--hd-spinner-base);
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.hd-spinner-responsive-xs {
+  width: var(--hd-spinner-xs);
+  height: var(--hd-spinner-xs);
+  border-width: 1px;
+}
+
+.hd-spinner-responsive-sm {
+  width: var(--hd-spinner-sm);
+  height: var(--hd-spinner-sm);
+  border-width: 2px;
+}
+
+.hd-spinner-responsive-lg {
+  width: var(--hd-spinner-lg);
+  height: var(--hd-spinner-lg);
+  border-width: 3px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE BREAKPOINT ADJUSTMENTS ===== */
+
+/* Mobile devices (up to 640px) */
+@media (max-width: 640px) {
+  :root {
+    /* Reduce icon sizes on mobile */
+    --hd-icon-base: 18px;
+    --hd-icon-md: 20px;
+    --hd-icon-lg: 24px;
+    --hd-icon-xl: 32px;
+    --hd-icon-2xl: 40px;
+    
+    /* Adjust text sizes for mobile */
+    --hd-text-base: 0.875rem;  /* 14px */
+    --hd-text-lg: 1rem;        /* 16px */
+    --hd-text-xl: 1.125rem;    /* 18px */
+    --hd-text-2xl: 1.25rem;    /* 20px */
+    --hd-text-3xl: 1.5rem;     /* 24px */
+    --hd-text-4xl: 1.875rem;   /* 30px */
+    
+    /* Adjust button heights for mobile */
+    --hd-btn-height-base: 36px;
+    --hd-btn-height-lg: 44px;
+    --hd-btn-height-xl: 52px;
+    
+    /* Adjust input heights for mobile */
+    --hd-input-height-base: 40px;
+    --hd-input-height-lg: 48px;
+    
+    /* Reduce card padding on mobile */
+    --hd-card-padding-base: 16px;
+    --hd-card-padding-lg: 24px;
+    
+    /* Adjust avatar sizes for mobile */
+    --hd-avatar-base: 36px;
+    --hd-avatar-lg: 44px;
+    --hd-avatar-xl: 56px;
+  }
+  
+  /* Mobile-specific adjustments */
+  .hd-btn-responsive {
+    min-height: 44px; /* iOS touch target minimum */
+  }
+  
+  .hd-input-responsive {
+    min-height: 44px; /* iOS touch target minimum */
+  }
+  
+  .hd-card-responsive {
+    margin: 8px;
+    border-radius: 8px;
+  }
+}
+
+/* Tablet devices (641px to 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  :root {
+    /* Tablet-optimized sizes */
+    --hd-icon-base: 20px;
+    --hd-icon-md: 24px;
+    --hd-icon-lg: 28px;
+    --hd-icon-xl: 36px;
+    --hd-icon-2xl: 44px;
+  }
+}
+
+/* Desktop devices (1025px and up) */
+@media (min-width: 1025px) {
+  :root {
+    /* Full desktop sizes */
+    --hd-icon-base: 20px;
+    --hd-icon-md: 24px;
+    --hd-icon-lg: 32px;
+    --hd-icon-xl: 40px;
+    --hd-icon-2xl: 48px;
+  }
+}
+
+/* ===== UTILITY CLASSES FOR CONSISTENT SIZING ===== */
+
+/* Consistent spacing for icon + text combinations */
+.hd-icon-text-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hd-icon-text-combo-sm {
+  gap: 6px;
+}
+
+.hd-icon-text-combo-lg {
+  gap: 10px;
+}
+
+/* Consistent sizing for status indicators */
+.hd-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hd-status-indicator-sm {
+  width: 6px;
+  height: 6px;
+}
+
+.hd-status-indicator-lg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Consistent sizing for action buttons in tables */
+.hd-table-action-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hd-table-action-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* Consistent sizing for form field groups */
+.hd-form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hd-form-field-label {
+  font-size: var(--hd-text-sm);
+  font-weight: 500;
+  color: #374151;
+  margin: 0;
+}
+
+.hd-form-field-error {
+  font-size: var(--hd-text-xs);
+  color: #dc2626;
+  margin: 0;
+}
+
+.hd-form-field-help {
+  font-size: var(--hd-text-xs);
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ===== DARK MODE ADJUSTMENTS ===== */
+.dark .hd-input-responsive {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+.dark .hd-card-responsive {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.dark .hd-table-action-btn {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+.dark .hd-table-action-btn:hover {
+  background: #374151;
+  border-color: #4b5563;
+}
+
+.dark .hd-form-field-label {
+  color: #f9fafb;
+}
+
+.dark .hd-form-field-help {
+  color: #9ca3af;
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+@media (prefers-reduced-motion: reduce) {
+  .hd-btn-responsive,
+  .hd-input-responsive,
+  .hd-card-responsive,
+  .hd-table-action-btn {
+    transition: none;
+  }
+  
+  .hd-spinner-responsive {
+    animation: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .hd-btn-responsive,
+  .hd-input-responsive,
+  .hd-card-responsive {
+    border-width: 2px;
+  }
+  
+  .hd-badge-responsive {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Focus styles for better accessibility */
+.hd-btn-responsive:focus-visible,
+.hd-input-responsive:focus-visible,
+.hd-table-action-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
