@@ -330,25 +330,25 @@ const ReturnsList: React.FC = () => {
           
           {filteredReturns && filteredReturns.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="returns-table">
+              <table className="returns-table text-sm">
                 <thead>
                   <tr>
-                    <th>Return Details</th>
-                    <th>Customer</th>
-                    <th>Reason</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Return Details</th>
+                    <th className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Customer</th>
+                    <th className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Reason</th>
+                    <th className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Amount</th>
+                    <th className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Date</th>
+                    <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Status</th>
+                    <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredReturns.map((returnItem) => (
-                    <tr key={returnItem.id}>
-                      <td>
+                    <tr key={returnItem.id} className="text-sm">
+                      <td className="px-3 sm:px-4 md:px-6 py-3">
                         <div className="flex items-center space-x-4">
-                          <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <RotateCcw className="h-6 w-6 text-white" />
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <RotateCcw className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                           </div>
                           <div>
                             <div className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -366,7 +366,7 @@ const ReturnsList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <div className="flex items-center space-x-3">
                           <div className="returns-customer-avatar">
                             <User className="h-5 w-5" />
@@ -382,19 +382,19 @@ const ReturnsList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <span className={getReasonColor(returnItem.reason)}>
                           {formatReason(returnItem.reason)}
                         </span>
                       </td>
                       
-                      <td>
+                      <td className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <div className="text-sm font-bold text-gray-900 dark:text-white">
                           ETB {returnItem.totalAmount.toLocaleString()}
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <div className="flex items-center space-x-2">
                           <div className="w-6 h-6 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
                             <Calendar className="h-3 w-3 text-purple-600 dark:text-purple-400" />
@@ -413,15 +413,15 @@ const ReturnsList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="px-3 sm:px-4 md:px-6 py-3">
                         <span className={getStatusColor(returnItem.status)}>
                           {getStatusIcon(returnItem.status)}
                           {returnItem.status.toUpperCase()}
                         </span>
                       </td>
                       
-                      <td>
-                        <div className="flex items-center space-x-2">
+                      <td className="px-3 sm:px-4 md:px-6 py-3">
+                        <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap">
                           <Link
                             to={`/returns/${returnItem.id}`}
                             className="p-2 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-all duration-200"

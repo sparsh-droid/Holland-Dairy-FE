@@ -130,7 +130,7 @@ const NewOrder: React.FC = () => {
   const totals = calculateTotals();
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto hd-animate-fade-in">
+    <div className="space-y-8 max-w-7xl mx-auto hd-animate-fade-in hd-typography-lock">
       {/* Enhanced Header */}
       <div className="flex items-center justify-between">
         <div>

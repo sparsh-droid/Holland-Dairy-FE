@@ -8,7 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Core UI tokens used by shadcn/ui variants and our components
+        background: 'rgb(255 255 255)',
+        foreground: 'rgb(17 24 39)', // gray-900
+
+        border: 'rgb(229 231 235)', // gray-200
+        input: 'rgb(209 213 219)', // gray-300
+        ring: 'rgb(59 130 246)', // blue-500
+
         primary: {
+          DEFAULT: 'rgb(59 130 246)', // blue-500 – used by `bg-primary`
+          foreground: 'rgb(255 255 255)', // white – used by `text-primary-foreground`
           50: 'rgb(239 246 255)',
           100: 'rgb(219 234 254)',
           200: 'rgb(191 219 254)',
@@ -20,6 +30,21 @@ export default {
           800: 'rgb(30 64 175)',
           900: 'rgb(30 58 138)',
           950: 'rgb(23 37 84)',
+        },
+
+        secondary: {
+          DEFAULT: 'rgb(243 244 246)', // gray-100 – subtle button bg
+          foreground: 'rgb(17 24 39)', // gray-900 – readable on light bg
+        },
+
+        accent: {
+          DEFAULT: 'rgb(243 244 246)', // used for hover on outline/ghost
+          foreground: 'rgb(17 24 39)'
+        },
+
+        destructive: {
+          DEFAULT: 'rgb(239 68 68)', // red-500
+          foreground: 'rgb(255 255 255)'
         },
         gray: {
           50: 'rgb(249 250 251)',

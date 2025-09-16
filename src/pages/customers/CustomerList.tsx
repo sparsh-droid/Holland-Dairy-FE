@@ -365,15 +365,15 @@ const CustomerList: React.FC = () => {
           
           {filteredCustomers && filteredCustomers.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full">
+              <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Customer</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Contact</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Location</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Status</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Credit Limit</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Actions</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Customer</th>
+                    <th className="hidden md:table-cell text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Contact</th>
+                    <th className="hidden lg:table-cell text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Location</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Status</th>
+                    <th className="hidden xl:table-cell text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Credit Limit</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -382,7 +382,7 @@ const CustomerList: React.FC = () => {
                       key={customer.id}
                       className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
                     >
-                      <td className="py-4 px-6">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
                         <div className="flex items-center space-x-3">
                           <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
                             {customer.name.charAt(0).toUpperCase()}
@@ -398,7 +398,7 @@ const CustomerList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="hidden md:table-cell py-3 px-3 sm:px-4 md:px-6">
                         <div className="space-y-1">
                           <div className="text-sm text-gray-900 dark:text-white">
                             {customer.contact.email || 'No email'}
@@ -409,14 +409,14 @@ const CustomerList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="hidden lg:table-cell py-3 px-3 sm:px-4 md:px-6">
                         <div>
                           <div className="text-sm font-medium text-gray-900 dark:text-white">{customer.address.city}</div>
                           <div className="text-sm text-gray-500 dark:text-gray-400">{customer.address.region}</div>
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                           customer.status === 'active'
                             ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
@@ -428,7 +428,7 @@ const CustomerList: React.FC = () => {
                         </span>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="hidden xl:table-cell py-3 px-3 sm:px-4 md:px-6">
                         <div>
                           <div className="text-sm font-semibold text-gray-900 dark:text-white">
                             ETB {customer.creditProfile.creditLimit.toLocaleString()}
@@ -439,8 +439,8 @@ const CustomerList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
-                        <div className="flex items-center space-x-2">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
+                        <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();

@@ -190,6 +190,11 @@ table th,
 .hd-unified-table th {
   font-size: var(--hd-text-xs) !important;
   line-height: 1.4 !important;
+  /* Ensure headers don't wrap vertically or break letters */
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  writing-mode: horizontal-tb !important;
 }
 
 table td,

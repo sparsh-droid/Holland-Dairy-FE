@@ -309,7 +309,7 @@ const DepotStock: React.FC = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="data-table">
+            <table className="data-table text-sm">
               <thead>
                 <tr>
                   <th
@@ -323,8 +323,8 @@ const DepotStock: React.FC = () => {
                       )}
                     </div>
                   </th>
-                  <th>Category</th>
-                  <th>Batch/Expiry</th>
+                  <th className="hidden md:table-cell">Category</th>
+                  <th className="hidden lg:table-cell">Batch/Expiry</th>
                   <th
                     className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
                     onClick={() => handleSort('quantity')}
@@ -336,7 +336,7 @@ const DepotStock: React.FC = () => {
                       )}
                     </div>
                   </th>
-                  <th>Reserved</th>
+                  <th className="hidden md:table-cell">Reserved</th>
                   <th>Available</th>
                   <th>Status</th>
                   <th
@@ -362,8 +362,8 @@ const DepotStock: React.FC = () => {
                     <tr key={item.id} className="data-table-row group">
                       <td>
                         <div className="flex items-center">
-                          <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mr-4 group-hover:shadow-lg transition-all duration-300">
-                            <Package className="h-6 w-6 text-white" />
+                          <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mr-3 sm:mr-4 group-hover:shadow-lg transition-all duration-300">
+                            <Package className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                           </div>
                           <div>
                             <div className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200">
@@ -375,12 +375,12 @@ const DepotStock: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td className="hidden md:table-cell">
                         <span className="inline-flex items-center px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-purple-100 to-purple-200 dark:from-purple-900/30 dark:to-purple-800/30 text-purple-800 dark:text-purple-300 rounded-full">
                           {item.product.category.name}
                         </span>
                       </td>
-                      <td>
+                      <td className="hidden lg:table-cell">
                         <div className="space-y-1">
                           {item.batchNumber && (
                             <div className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -399,7 +399,7 @@ const DepotStock: React.FC = () => {
                           {item.quantity.toLocaleString()}
                         </div>
                       </td>
-                      <td>
+                      <td className="hidden md:table-cell">
                         <div className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                           {item.reservedQuantity.toLocaleString()}
                         </div>
@@ -431,7 +431,7 @@ const DepotStock: React.FC = () => {
                           )}
                         </div>
                       </td>
-                      <td>
+                      <td className="hidden md:table-cell">
                         <div>
                           <div className="text-sm font-bold text-green-600 dark:text-green-400">
                             ETB {(item.quantity * item.product.basePrice).toLocaleString()}

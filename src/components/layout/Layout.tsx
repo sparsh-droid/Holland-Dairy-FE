@@ -26,8 +26,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-all duration-500">
       {/* Enhanced Sidebar with glass effect */}
       <div className={cn(
-        'fixed left-0 top-0 z-40 h-screen sidebar-enhanced transition-all duration-300 ease-in-out',
-        sidebarCollapsed ? 'w-16' : 'w-64'
+        // Off-canvas on mobile, collapsible width on large screens
+        'fixed left-0 top-0 z-40 h-screen sidebar-enhanced transition-transform duration-300 ease-in-out w-64',
+        sidebarCollapsed
+          ? '-translate-x-full lg:translate-x-0 lg:w-16'
+          : 'translate-x-0 lg:w-64'
       )}>
         <Sidebar />
       </div>
@@ -35,7 +38,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Main Content Area - Dynamic width based on sidebar */}
       <div className={cn(
         'transition-all duration-300 ease-in-out min-h-screen relative',
-        sidebarCollapsed ? 'ml-16' : 'ml-64'
+        // Do not offset content on mobile; only on lg screens
+        sidebarCollapsed ? 'ml-0 lg:ml-16' : 'ml-0 lg:ml-64'
       )}>
         {/* Enhanced vertical divider with gradient */}
         <div className="absolute left-0 top-0 w-px h-full bg-gradient-to-b from-transparent via-gray-300/50 to-transparent dark:via-gray-600/50"></div>

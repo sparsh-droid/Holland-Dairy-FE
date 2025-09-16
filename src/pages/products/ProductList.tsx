@@ -184,25 +184,25 @@ const ProductList: React.FC = () => {
 
   const renderListView = () => (
     <div className="overflow-x-auto">
-      <table className="hd-unified-table">
+      <table className="hd-unified-table text-sm">
         <thead>
           <tr>
-            <th>Product</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Unit</th>
-            <th>Status</th>
-            <th>VAT Rate</th>
-            <th>Actions</th>
+            <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Product</th>
+            <th className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Category</th>
+            <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Price</th>
+            <th className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Unit</th>
+            <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Status</th>
+            <th className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">VAT Rate</th>
+            <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Actions</th>
           </tr>
         </thead>
         <tbody>
           {filteredProducts?.map((product) => (
-            <tr key={product.id} className="group hd-transition-all">
-              <td>
+            <tr key={product.id} className="group hd-transition-all text-sm">
+              <td className="px-3 sm:px-4 md:px-6 py-3">
                 <div className="hd-flex hd-items-center">
-                  <div className="hd-unified-kpi-icon w-12 h-12 mr-4 group-hover:hd-shadow-lg hd-transition-all">
-                    <Package className="h-6 w-6" />
+                  <div className="hd-unified-kpi-icon w-10 h-10 sm:w-12 sm:h-12 mr-3 sm:mr-4 group-hover:hd-shadow-lg hd-transition-all">
+                    <Package className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div>
                     <div className="hd-body hd-font-bold group-hover:hd-text-primary hd-transition-all">
@@ -215,25 +215,25 @@ const ProductList: React.FC = () => {
                 </div>
               </td>
               
-              <td>
+              <td className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3">
                 <span className="hd-unified-badge hd-unified-badge-info">
                   {product.category.name}
                 </span>
               </td>
               
-              <td>
+              <td className="px-3 sm:px-4 md:px-6 py-3">
                 <div className="hd-body hd-font-bold hd-text-success">
                   ETB {product.basePrice.toFixed(2)}
                 </div>
               </td>
               
-              <td>
+              <td className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3">
                 <div className="hd-body hd-font-semibold">
                   {product.unit}
                 </div>
               </td>
               
-              <td>
+              <td className="px-3 sm:px-4 md:px-6 py-3">
                 <span className={`hd-unified-badge ${
                   product.status === 'active' ? 'hd-unified-badge-success' :
                   product.status === 'inactive' ? 'hd-unified-badge-neutral' :
@@ -244,14 +244,14 @@ const ProductList: React.FC = () => {
                 </span>
               </td>
               
-              <td>
+              <td className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3">
                 <div className="hd-body hd-font-bold">
                   {product.vatRate}%
                 </div>
               </td>
               
-              <td>
-                <div className="hd-flex hd-items-center hd-gap-2">
+              <td className="px-3 sm:px-4 md:px-6 py-3">
+                <div className="hd-flex hd-items-center hd-gap-2 hd-flex-wrap sm:hd-flex-nowrap">
                   <Link
                     to={`/products/${product.id}`}
                     className="hd-unified-btn hd-unified-btn-secondary hd-p-2"

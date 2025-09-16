@@ -95,7 +95,7 @@ const sidebarItems: SidebarItem[] = [
   },
   {
     id: 'routes',
-    label: 'Routes',
+    label: 'Route Planning',
     icon: <Route className="h-5 w-5" />,
     path: '/routes',
     permission: 'routes:read',

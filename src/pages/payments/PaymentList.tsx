@@ -350,27 +350,27 @@ const PaymentList: React.FC = () => {
           
           {filteredPayments && filteredPayments.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full">
+              <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-200/50 dark:border-gray-700/50">
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Reference</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Customer</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Amount</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Method</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Date</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Status</th>
-                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-900 dark:text-white">Actions</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Reference</th>
+                    <th className="hidden md:table-cell text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Customer</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Amount</th>
+                    <th className="hidden lg:table-cell text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Method</th>
+                    <th className="hidden lg:table-cell text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Date</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Status</th>
+                    <th className="text-left py-3 px-3 sm:px-4 md:px-6 font-semibold text-gray-900 dark:text-white">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredPayments.map((payment, index) => (
                     <tr 
                       key={payment.id} 
-                      className={`group hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-all duration-200 ${
+                      className={`group hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-all duration-200 text-sm ${
                         index !== filteredPayments.length - 1 ? 'border-b border-gray-100/50 dark:border-gray-700/30' : ''
                       }`}
                     >
-                      <td className="py-4 px-6">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
                         <div className="flex items-center space-x-3">
                           <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow duration-200">
                             <Receipt className="h-5 w-5 text-white" />
@@ -386,7 +386,7 @@ const PaymentList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="hidden md:table-cell py-3 px-3 sm:px-4 md:px-6">
                         <div className="flex items-center space-x-3">
                           <div className="w-8 h-8 bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900/30 dark:to-emerald-800/30 rounded-lg flex items-center justify-center">
                             <User className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -404,13 +404,13 @@ const PaymentList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
                         <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                           ETB {payment.amount.toLocaleString()}
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="hidden lg:table-cell py-3 px-3 sm:px-4 md:px-6">
                         <div className="flex items-center space-x-3">
                           <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                             payment.paymentMethod === 'cash' ? 'bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30' :
@@ -426,7 +426,7 @@ const PaymentList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="hidden lg:table-cell py-3 px-3 sm:px-4 md:px-6">
                         <div className="flex items-center space-x-3">
                           <div className="w-8 h-8 bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900/30 dark:to-purple-800/30 rounded-lg flex items-center justify-center">
                             <Calendar className="h-4 w-4 text-purple-600 dark:text-purple-400" />
@@ -442,7 +442,7 @@ const PaymentList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td className="py-4 px-6">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
                         <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm ${
                           payment.status === 'completed'
                             ? 'bg-gradient-to-r from-emerald-500 to-green-500 text-white shadow-emerald-200 dark:shadow-emerald-900/30'
@@ -457,8 +457,8 @@ const PaymentList: React.FC = () => {
                         </span>
                       </td>
                       
-                      <td className="py-4 px-6">
-                        <div className="flex items-center space-x-2">
+                      <td className="py-3 px-3 sm:px-4 md:px-6">
+                        <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap">
                           <button
                             className="group p-2 text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-all duration-200"
                             title="View payment"

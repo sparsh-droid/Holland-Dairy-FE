@@ -49,6 +49,8 @@ export interface Route {
   actualEndTime?: string;
   frequency: 'daily' | 'weekly' | 'bi_weekly' | 'monthly';
   status: 'draft' | 'scheduled' | 'in_progress' | 'completed' | 'cancelled';
+  // Controls whether the route is active or not for assignment/visibility
+  isActive?: boolean;
   routeDate: string;
   totalDistance: number; // km
   estimatedDuration: number; // minutes

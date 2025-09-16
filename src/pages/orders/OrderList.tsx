@@ -101,7 +101,7 @@ const OrderList: React.FC = () => {
   }
 
   return (
-    <div className="hd-page-bg">
+    <div className="hd-page-bg hd-typography-lock">
       {/* Unified Header */}
       <div className="hd-page-header">
         <div className="hd-container">
@@ -254,39 +254,39 @@ const OrderList: React.FC = () => {
           
           {filteredOrders && filteredOrders.length > 0 ? (
             <div className="hd-overflow-x-auto">
-              <table className="hd-unified-table">
+              <table className="hd-unified-table text-sm">
                 <thead>
                   <tr>
-                    <th>Order</th>
-                    <th>Customer</th>
-                    <th>Date</th>
-                    <th>Items</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                    <th>Payment</th>
-                    <th>Actions</th>
+                    <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Order</th>
+                    <th className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Customer</th>
+                    <th className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3 text-left whitespace-nowrap">Date</th>
+                    <th className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Items</th>
+                    <th className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3 text-left whitespace-nowrap">Total</th>
+                    <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Status</th>
+                    <th className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3 text-left">Payment</th>
+                    <th className="px-3 sm:px-4 md:px-6 py-3 text-left">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredOrders.map((order) => (
-                    <tr key={order.id} className="group hd-transition-all">
-                      <td>
+                    <tr key={order.id} className="group hd-transition-all text-sm">
+                      <td className="px-3 sm:px-4 md:px-6 py-3">
                         <div className="hd-flex hd-items-center">
-                          <div className="hd-unified-kpi-icon w-12 h-12 mr-4 group-hover:hd-shadow-lg hd-transition-all">
-                            <FileText className="h-6 w-6" />
+                          <div className="hd-unified-kpi-icon w-10 h-10 sm:w-12 sm:h-12 mr-3 sm:mr-4 group-hover:hd-shadow-lg hd-transition-all">
+                            <FileText className="h-5 w-5 sm:h-6 sm:w-6" />
                           </div>
-                          <div>
-                            <div className="hd-body hd-font-bold group-hover:hd-text-primary hd-transition-all">
+                          <div className="min-w-[10rem] sm:min-w-[12rem]">
+                            <div className="hd-body hd-font-bold group-hover:hd-text-primary hd-transition-all hd-whitespace-nowrap">
                               {order.orderNumber}
                             </div>
-                            <div className="hd-caption">
+                            <div className="hd-caption hd-break-words">
                               ID: {order.id}
                             </div>
                           </div>
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <div className="hd-flex hd-items-center">
                           <div className="hd-unified-kpi-icon w-10 h-10 mr-3">
                             <User className="h-5 w-5" />
@@ -302,30 +302,30 @@ const OrderList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td>
-                        <div className="hd-flex hd-items-center">
+                      <td className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3">
+                        <div className="hd-flex hd-items-center flex-nowrap whitespace-nowrap">
                           <div className="hd-unified-kpi-icon w-10 h-10 mr-3">
                             <Calendar className="h-5 w-5" />
                           </div>
-                          <div>
-                            <div className="hd-body hd-font-semibold">
+                          <div className="flex items-baseline gap-2 whitespace-nowrap">
+                            <span className="hd-body hd-font-semibold">
                               {new Date(order.orderDate).toLocaleDateString('en-US', {
                                 month: 'short',
                                 day: 'numeric',
                                 year: 'numeric'
                               })}
-                            </div>
-                            <div className="hd-caption">
+                            </span>
+                            <span className="hd-caption">
                               {new Date(order.orderDate).toLocaleTimeString([], {
                                 hour: '2-digit',
                                 minute: '2-digit'
                               })}
-                            </div>
+                            </span>
                           </div>
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <div className="hd-flex hd-items-center">
                           <div className="hd-unified-kpi-icon w-10 h-10 mr-3">
                             <Package className="h-5 w-5" />
@@ -336,9 +336,9 @@ const OrderList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td>
-                        <div>
-                          <div className="hd-heading-5">
+                      <td className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3">
+                        <div className="whitespace-nowrap">
+                          <div className="hd-heading-6 whitespace-nowrap">
                             ETB {order.total.toLocaleString()}
                           </div>
                           {order.discountAmount > 0 && (
@@ -349,7 +349,7 @@ const OrderList: React.FC = () => {
                         </div>
                       </td>
                       
-                      <td>
+                      <td className="px-3 sm:px-4 md:px-6 py-3">
                         <span className={`hd-unified-badge ${
                           order.status === 'delivered' ? 'hd-unified-badge-success' :
                           order.status === 'processing' ? 'hd-unified-badge-warning' :
@@ -362,7 +362,7 @@ const OrderList: React.FC = () => {
                         </span>
                       </td>
                       
-                      <td>
+                      <td className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3">
                         <span className={`hd-unified-badge ${
                           order.paymentStatus === 'paid' ? 'hd-unified-badge-success' :
                           order.paymentStatus === 'partial' ? 'hd-unified-badge-warning' :
@@ -374,8 +374,8 @@ const OrderList: React.FC = () => {
                         </span>
                       </td>
                       
-                      <td>
-                        <div className="hd-flex hd-items-center hd-gap-2">
+                      <td className="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap">
+                        <div className="hd-flex hd-items-center hd-gap-2 flex-nowrap whitespace-nowrap">
                           <Link
                             to={`/orders/${order.id}`}
                             className="hd-unified-btn hd-unified-btn-secondary hd-p-2"
@@ -392,7 +392,7 @@ const OrderList: React.FC = () => {
                         </div>
                       </td>
                     </tr>
-                  ))}
+                ))}
                 </tbody>
               </table>
             </div>

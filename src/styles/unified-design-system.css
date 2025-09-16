@@ -1800,6 +1800,7 @@ body {
 
 .hd-unified-table th {
   text-align: left;
+  vertical-align: middle;
   padding: var(--hd-space-4) var(--hd-space-6);
   font-size: var(--hd-text-xs);
   font-weight: var(--hd-font-bold);
@@ -1818,7 +1819,7 @@ body {
 .hd-unified-table td {
   padding: var(--hd-space-4) var(--hd-space-6);
   border-bottom: 1px solid var(--hd-gray-100);
-  vertical-align: top;
+  vertical-align: middle;
   font-size: var(--hd-text-sm);
   color: var(--hd-text-primary);
 }
@@ -2042,6 +2043,14 @@ body {
 .hd-mr-4 { margin-right: var(--hd-space-4); }
 
 /* Enhanced Typography Utilities */
+.hd-typography-lock {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--hd-text-base);
+  line-height: var(--hd-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .hd-body-medium {
   font-size: var(--hd-text-sm);
   font-weight: var(--hd-font-medium);

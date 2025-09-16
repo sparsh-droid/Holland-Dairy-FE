@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   Route as RouteIcon,
@@ -8,14 +9,11 @@ import {
   TrendingUp,
   Navigation,
   Calendar,
-  Filter,
   Search,
   Plus,
   Download,
   Eye,
-  Edit,
   MoreHorizontal,
-  Play,
   CheckCircle,
   AlertTriangle,
   Timer,
@@ -32,17 +30,24 @@ import {
   getRouteAnalytics, 
   getSalesReps,
   getRoutePerformance,
-  getVisitLocations
+  getVisitLocations,
+  setRouteActive,
+  scheduleRoute,
+  unscheduleRoute,
+  updateRoute,
 } from '@/mock/routes';
 import { Route, JourneyTracking, RouteAnalytics, SalesRep, RoutePerformance, VisitLocation } from '@/types/route';
 
 const RouteManagement: React.FC = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'planning' | 'tracking' | 'visits' | 'assignment' | 'analytics'>('planning');
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive' | 'scheduled'>('all');
+  const [assignRouteId, setAssignRouteId] = useState('');
+  const [assignRepId, setAssignRepId] = useState('');
 
   // Data fetching
-  const { data: routes, isLoading: routesLoading } = useQuery({
+  const { data: routes, isLoading: routesLoading, refetch: refetchRoutes } = useQuery({
     queryKey: ['routes'],
     queryFn: getRoutes,
   });
@@ -72,28 +77,75 @@ const RouteManagement: React.FC = () => {
     queryFn: () => getVisitLocations(),
   });
 
-  const getStatusColor = (status: string) => {
+  // Compute simplified lifecycle for display/filter: 'scheduled' | 'active' | 'inactive'
+  const getLifecycle = (route: Route): 'scheduled' | 'active' | 'inactive' => {
+    if (route.status === 'scheduled' || route.status === 'in_progress') return 'scheduled';
+    if (route.isActive) return 'active';
+    return 'inactive';
+  };
+
+  const getLifecycleColor = (lifecycle: 'scheduled' | 'active' | 'inactive') => {
+    switch (lifecycle) {
+      case 'scheduled':
+        return 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/25';
+      case 'active':
+        return 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg shadow-emerald-500/25';
+      case 'inactive':
+      default:
+        return 'bg-gradient-to-r from-gray-500 to-gray-600 text-white shadow-lg shadow-gray-500/25';
+    }
+  };
+
+  const getLifecycleIcon = (lifecycle: 'scheduled' | 'active' | 'inactive') => {
+    switch (lifecycle) {
+      case 'scheduled': return <Calendar className="h-4 w-4" />;
+      case 'active': return <CheckCircle className="h-4 w-4" />;
+      case 'inactive':
+      default: return <Clock className="h-4 w-4" />;
+    }
+  };
+
+  // Compact status styling for journey tracking statuses
+  const getJTStatusColor = (status: string) => {
     switch (status) {
       case 'completed': return 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/25';
-      case 'in_progress': return 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25';
-      case 'scheduled': return 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/25';
       case 'delayed': return 'bg-gradient-to-r from-red-500 to-rose-500 text-white shadow-lg shadow-red-500/25';
-      case 'on_time': return 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/25';
-      case 'draft': return 'bg-gradient-to-r from-gray-500 to-gray-600 text-white shadow-lg shadow-gray-500/25';
+      case 'on_time': return 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg shadow-emerald-500/25';
+      case 'early': return 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg shadow-emerald-500/25';
+      case 'not_started':
       default: return 'bg-gradient-to-r from-gray-500 to-gray-600 text-white shadow-lg shadow-gray-500/25';
     }
   };
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'completed': return <CheckCircle className="h-4 w-4" />;
-      case 'in_progress': return <Play className="h-4 w-4" />;
-      case 'scheduled': return <Calendar className="h-4 w-4" />;
-      case 'delayed': return <AlertTriangle className="h-4 w-4" />;
-      case 'on_time': return <CheckCircle className="h-4 w-4" />;
-      case 'draft': return <Edit className="h-4 w-4" />;
-      default: return <Clock className="h-4 w-4" />;
-    }
+  const getActiveColor = (active?: boolean) => {
+    return active
+      ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+      : 'bg-gray-100 text-gray-700 dark:bg-gray-700/50 dark:text-gray-300';
+  };
+
+  const handleToggleActive = async (routeId: string, current?: boolean) => {
+    await setRouteActive(routeId, !current);
+    refetchRoutes();
+  };
+
+  const handleSchedule = async (routeId: string) => {
+    await scheduleRoute(routeId);
+    refetchRoutes();
+  };
+
+  const handleUnschedule = async (routeId: string) => {
+    await unscheduleRoute(routeId);
+    refetchRoutes();
+  };
+
+  // Removed approval-related handlers
+
+  const handleAssign = async () => {
+    if (!assignRouteId || !assignRepId) return;
+    const rep = salesReps?.find(r => r.id === assignRepId);
+    if (!rep) return;
+    await updateRoute(assignRouteId, { assignedSalesRep: rep });
+    refetchRoutes();
   };
 
   if (routesLoading || trackingLoading || analyticsLoading || salesRepsLoading || performanceLoading || visitLocationsLoading) {
@@ -118,7 +170,8 @@ const RouteManagement: React.FC = () => {
   const filteredRoutes = routes?.filter(route => {
     const matchesSearch = route.routeName.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          route.routeCode.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || route.status === statusFilter;
+    const lifecycle = getLifecycle(route);
+    const matchesStatus = statusFilter === 'all' || lifecycle === statusFilter;
     return matchesSearch && matchesStatus;
   }) || [];
 
@@ -146,7 +199,7 @@ const RouteManagement: React.FC = () => {
                 <Download className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-200" />
                 Export
               </button>
-              <button className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-purple-700 to-pink-700 hover:from-indigo-700 hover:via-purple-800 hover:to-pink-800 rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-200 hover:scale-105">
+              <button onClick={() => navigate('/routes/new')} className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-purple-700 to-pink-700 hover:from-indigo-700 hover:via-purple-800 hover:to-pink-800 rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-200 hover:scale-105">
                 <Plus className="h-4 w-4 mr-2" />
                 New Route
               </button>
@@ -282,20 +335,15 @@ const RouteManagement: React.FC = () => {
                 
                 <select
                   value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
+                  onChange={(e) => setStatusFilter(e.target.value as any)}
                   className="w-full px-4 py-3.5 text-sm font-medium bg-white/80 dark:bg-gray-900/80 border border-gray-300/50 dark:border-gray-600/50 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 dark:focus:border-indigo-400 transition-all duration-200 text-gray-900 dark:text-white"
                 >
                   <option value="all">All Status</option>
-                  <option value="draft">Draft</option>
+                  <option value="active">Active</option>
                   <option value="scheduled">Scheduled</option>
-                  <option value="in_progress">In Progress</option>
-                  <option value="completed">Completed</option>
+                  <option value="inactive">Inactive</option>
                 </select>
                 
-                <button className="inline-flex items-center justify-center px-4 py-3.5 text-sm font-semibold text-gray-700 dark:text-gray-200 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-300/50 dark:border-gray-600/50 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/80 transition-all duration-200 shadow-sm hover:shadow-md group">
-                  <Filter className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-200" />
-                  More Filters
-                </button>
               </div>
             </div>
 
@@ -316,37 +364,37 @@ const RouteManagement: React.FC = () => {
               
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gradient-to-r from-gray-50/80 to-indigo-50/50 dark:from-gray-800/80 dark:to-gray-700/50">
+                  <thead className="bg-gradient-to-r from-gray-50/80 to-indigo-50/50 dark:from-gray-800/80 dark:to-gray-700/50 text-xs sm:text-xs">
                     <tr>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Route</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Sales Rep</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Customers</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Schedule</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Distance</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Status</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+                      <th className="px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Route</th>
+                      <th className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Sales Rep</th>
+                      <th className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Customers</th>
+                      <th className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Schedule</th>
+                      <th className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Distance</th>
+                      <th className="px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                      <th className="px-3 sm:px-4 md:px-6 py-3 text-left font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200/50 dark:divide-gray-700/50">
                     {filteredRoutes.map((route) => (
-                      <tr key={route.id} className="group hover:bg-gradient-to-r hover:from-indigo-50/30 hover:to-purple-50/20 dark:hover:from-gray-700/30 dark:hover:to-gray-600/20 transition-all duration-200">
-                        <td className="px-6 py-5">
+                      <tr key={route.id} className="group hover:bg-gradient-to-r hover:from-indigo-50/30 hover:to-purple-50/20 dark:hover:from-gray-700/30 dark:hover:to-gray-600/20 transition-all duration-200 text-sm sm:text-sm">
+                        <td className="px-3 sm:px-4 md:px-6 py-4">
                           <div className="flex items-center">
-                            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg shadow-indigo-500/25">
-                              <RouteIcon className="h-6 w-6 text-white" />
+                            <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mr-3 sm:mr-4 shadow-lg shadow-indigo-500/25">
+                              <RouteIcon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                             </div>
                             <div>
-                              <div className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
+                              <div className="font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
                                 {route.routeName}
                               </div>
-                              <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                              <div className="text-xs text-gray-500 dark:text-gray-400 font-medium break-all">
                                 {route.routeCode}
                               </div>
                             </div>
                           </div>
                         </td>
                         
-                        <td className="px-6 py-5">
+                        <td className="hidden md:table-cell px-3 sm:px-4 md:px-6 py-4">
                           <div className="flex items-center">
                             <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-green-100 to-green-200 dark:from-green-900/30 dark:to-green-800/30 rounded-xl flex items-center justify-center mr-3">
                               <Users className="h-5 w-5 text-green-600 dark:text-green-400" />
@@ -362,7 +410,7 @@ const RouteManagement: React.FC = () => {
                           </div>
                         </td>
                         
-                        <td className="px-6 py-5">
+                        <td className="hidden lg:table-cell px-3 sm:px-4 md:px-6 py-4">
                           <div className="flex items-center">
                             <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/30 dark:to-blue-800/30 rounded-xl flex items-center justify-center mr-3">
                               <MapPin className="h-5 w-5 text-blue-600 dark:text-blue-400" />
@@ -373,7 +421,7 @@ const RouteManagement: React.FC = () => {
                           </div>
                         </td>
                         
-                        <td className="px-6 py-5">
+                        <td className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-4">
                           <div>
                             <div className="text-sm font-semibold text-gray-900 dark:text-white">
                               {route.plannedStartTime} - {route.plannedEndTime}
@@ -384,25 +432,78 @@ const RouteManagement: React.FC = () => {
                           </div>
                         </td>
                         
-                        <td className="px-6 py-5">
+                        <td className="hidden xl:table-cell px-3 sm:px-4 md:px-6 py-4">
                           <div className="text-sm font-bold text-gray-900 dark:text-white">
                             {route.totalDistance} km
                           </div>
                         </td>
                         
-                        <td className="px-6 py-5">
-                          <span className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold ${getStatusColor(route.status)} hover:scale-105 transition-transform duration-200`}>
-                            {getStatusIcon(route.status)}
-                            {route.status.replace('_', ' ').toUpperCase()}
-                          </span>
+                        <td className="px-3 sm:px-4 md:px-6 py-4">
+                          {(() => {
+                            const lifecycle = getLifecycle(route);
+                            return (
+                              <span className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold ${getLifecycleColor(lifecycle)} hover:scale-105 transition-transform duration-200`}>
+                                {getLifecycleIcon(lifecycle)}
+                                {lifecycle.toUpperCase()}
+                              </span>
+                            );
+                          })()}
                         </td>
                         
-                        <td className="px-6 py-5">
-                          <div className="flex items-center space-x-2">
-                            <button className="inline-flex items-center justify-center w-9 h-9 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md group">
+                        <td className="px-3 sm:px-4 md:px-6 py-4">
+                          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                            {(() => {
+                              const lifecycle = getLifecycle(route);
+                              if (lifecycle === 'scheduled') {
+                                return (
+                                  <>
+                                    <button
+                                      onClick={() => handleUnschedule(route.id)}
+                                      className="inline-flex items-center px-3 py-2 text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow hover:opacity-95"
+                                    >
+                                      <Calendar className="h-4 w-4 mr-1" /> Unschedule
+                                    </button>
+                                    <button
+                                      onClick={() => handleToggleActive(route.id, route.isActive)}
+                                      className="inline-flex items-center px-3 py-2 text-xs font-semibold text-white bg-gradient-to-r from-rose-600 to-red-600 rounded-xl shadow hover:opacity-95"
+                                    >
+                                      <AlertTriangle className="h-4 w-4 mr-1" /> Deactivate
+                                    </button>
+                                  </>
+                                );
+                              }
+                              if (lifecycle === 'active') {
+                                return (
+                                  <>
+                                    <button
+                                      onClick={() => handleSchedule(route.id)}
+                                      className="inline-flex items-center px-3 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl shadow hover:opacity-95"
+                                    >
+                                      <Calendar className="h-4 w-4 mr-1" /> Schedule
+                                    </button>
+                                    <button
+                                      onClick={() => handleToggleActive(route.id, route.isActive)}
+                                      className="inline-flex items-center px-3 py-2 text-xs font-semibold text-white bg-gradient-to-r from-rose-600 to-red-600 rounded-xl shadow hover:opacity-95"
+                                    >
+                                      <AlertTriangle className="h-4 w-4 mr-1" /> Deactivate
+                                    </button>
+                                  </>
+                                );
+                              }
+                              // inactive
+                              return (
+                                <button
+                                  onClick={() => handleToggleActive(route.id, route.isActive)}
+                                  className="inline-flex items-center px-3 py-2 text-xs font-semibold text-white bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl shadow hover:opacity-95"
+                                >
+                                  <CheckCircle className="h-4 w-4 mr-1" /> Activate
+                                </button>
+                              );
+                            })()}
+                            <button className="inline-flex items-center justify-center w-9 h-9 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md group mt-1 sm:mt-0">
                               <Eye className="h-4 w-4 group-hover:scale-110 transition-transform duration-200" />
                             </button>
-                            <button className="inline-flex items-center justify-center w-9 h-9 text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md group">
+                            <button className="inline-flex items-center justify-center w-9 h-9 text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md group mt-1 sm:mt-0">
                               <MoreHorizontal className="h-4 w-4 group-hover:scale-110 transition-transform duration-200" />
                             </button>
                           </div>
@@ -416,42 +517,153 @@ const RouteManagement: React.FC = () => {
           </div>
         )}
 
-        {/* Other tabs with placeholder content */}
-        {activeTab !== 'planning' && (
-          <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl shadow-gray-900/5 dark:shadow-black/20 overflow-hidden">
-            <div className="px-6 py-5 border-b border-gray-200/50 dark:border-gray-700/50 bg-gradient-to-r from-gray-50/50 to-indigo-50/30 dark:from-gray-800/50 dark:to-gray-700/30">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                {activeTab === 'tracking' && 'Journey Tracking'}
-                {activeTab === 'visits' && 'Visit Management'}
-                {activeTab === 'assignment' && 'Sales Rep Assignment'}
-                {activeTab === 'analytics' && 'Performance Analytics'}
-              </h2>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                {activeTab === 'tracking' && 'Real-time route progress monitoring'}
-                {activeTab === 'visits' && 'Track visit status and timing for each customer'}
-                {activeTab === 'assignment' && 'Manage sales rep route assignments'}
-                {activeTab === 'analytics' && 'Route efficiency metrics and KPIs'}
-              </p>
+        {/* Journey Tracking */}
+        {activeTab === 'tracking' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {journeyTracking?.map((jt) => (
+                <div key={jt.id} className="bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-6 shadow">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="font-bold text-gray-900 dark:text-white">{jt.routeName}</div>
+                    <span className={`px-2 py-1 text-xs font-bold rounded ${getJTStatusColor(jt.status)}`}>{jt.status.replace('_',' ').toUpperCase()}</span>
+                  </div>
+                  <div className="text-sm text-gray-600 dark:text-gray-300 mb-3">{jt.salesRepName}</div>
+                  <div className="grid grid-cols-2 gap-2 text-sm">
+                    <div>Planned: {jt.plannedStart} - {jt.plannedEnd}</div>
+                    <div>Actual: {jt.actualStart || '-'} {jt.actualEnd ? `- ${jt.actualEnd}` : ''}</div>
+                    <div>Deviation: {jt.deviation}m</div>
+                    <div>Visits: {jt.visitProgress.completed}/{jt.visitProgress.total}</div>
+                    {jt.currentLocation?.address && (
+                      <div className="col-span-2">Now at: {jt.currentLocation.address}</div>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="p-8">
-              <div className="text-center text-gray-600 dark:text-gray-400">
-                {activeTab === 'tracking' && <Navigation className="h-16 w-16 mx-auto mb-4" />}
-                {activeTab === 'visits' && <Map className="h-16 w-16 mx-auto mb-4" />}
-                {activeTab === 'assignment' && <UserCheck className="h-16 w-16 mx-auto mb-4" />}
-                {activeTab === 'analytics' && <BarChart3 className="h-16 w-16 mx-auto mb-4" />}
-                <h3 className="text-lg font-semibold mb-2">
-                  {activeTab === 'tracking' ? 'Journey Tracking Dashboard' :
-                   activeTab === 'visits' ? 'Visit Management Interface' :
-                   activeTab === 'assignment' ? 'Sales Rep Assignment Panel' :
-                   'Performance Analytics Dashboard'}
-                </h3>
-                <p className="text-sm">
-                  {activeTab === 'tracking' ? 'Real-time tracking interface would be implemented here' :
-                   activeTab === 'visits' ? 'Interactive map and visit management would be implemented here' :
-                   activeTab === 'assignment' ? 'Sales rep assignment interface would be implemented here' :
-                   'Performance charts and analytics would be implemented here'}
-                </p>
+          </div>
+        )}
+
+        {/* Visit Management */}
+        {activeTab === 'visits' && (
+          <div className="bg-white/70 dark:bg-gray-800/70 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden">
+            <div className="px-6 py-4 border-b border-gray-200/50 dark:border-gray-700/50">
+              <h3 className="text-lg font-bold">Visit Locations</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">
+                    <th className="px-6 py-3">Customer</th>
+                    <th className="px-6 py-3">Address</th>
+                    <th className="px-6 py-3">Planned</th>
+                    <th className="px-6 py-3">Actual</th>
+                    <th className="px-6 py-3">Status</th>
+                    <th className="px-6 py-3">Distance</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200/50 dark:divide-gray-700/50">
+                  {visitLocations?.map(v => (
+                    <tr key={v.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+                      <td className="px-6 py-3 font-medium">{v.customerName}</td>
+                      <td className="px-6 py-3 text-sm text-gray-600 dark:text-gray-300">{v.address}</td>
+                      <td className="px-6 py-3">{v.plannedTime}</td>
+                      <td className="px-6 py-3">{v.actualTime || '-'}</td>
+                      <td className="px-6 py-3">
+                        <span className={`px-2 py-1 text-xs font-bold rounded ${getStatusColor(v.visitStatus)}`}>{v.visitStatus.replace('_',' ').toUpperCase()}</span>
+                      </td>
+                      <td className="px-6 py-3">{typeof v.distance === 'number' ? `${v.distance} km` : '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Sales Rep Assignment */}
+        {activeTab === 'assignment' && (
+          <div className="space-y-6">
+            <div className="bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-6 shadow">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-2">Select Route</label>
+                  <select value={assignRouteId} onChange={(e) => setAssignRouteId(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                    <option value="">-- Choose route --</option>
+                    {routes?.map(r => (
+                      <option key={r.id} value={r.id}>{r.routeName} ({r.routeCode})</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-2">Assign Sales Rep</label>
+                  <select value={assignRepId} onChange={(e) => setAssignRepId(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                    <option value="">-- Choose sales rep --</option>
+                    {salesReps?.map(r => (
+                      <option key={r.id} value={r.id}>{r.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <button onClick={handleAssign} className="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow">
+                    <UserCheck className="h-4 w-4 mr-2" /> Assign
+                  </button>
+                </div>
               </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {salesReps?.map(rep => (
+                <div key={rep.id} className="bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-6 shadow">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="font-bold text-gray-900 dark:text-white">{rep.name}</div>
+                    <span className="text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-700">{rep.status}</span>
+                  </div>
+                  <div className="text-sm text-gray-600 dark:text-gray-300">{rep.email}</div>
+                  <div className="mt-4">
+                    <div className="text-xs font-medium mb-1">Workload ({rep.workload}%)</div>
+                    <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded">
+                      <div className="h-2 bg-indigo-500 rounded" style={{ width: `${rep.workload}%` }}></div>
+                    </div>
+                  </div>
+                  <div className="mt-3 text-sm text-gray-600 dark:text-gray-300">Routes: {rep.totalRoutes} • Completed visits: {rep.completedVisits} • Pending: {rep.pendingVisits}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Performance Analytics */}
+        {activeTab === 'analytics' && (
+          <div className="bg-white/70 dark:bg-gray-800/70 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden">
+            <div className="px-6 py-4 border-b border-gray-200/50 dark:border-gray-700/50">
+              <h3 className="text-lg font-bold">Route Performance</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">
+                    <th className="px-6 py-3">Route</th>
+                    <th className="px-6 py-3">Sales Rep</th>
+                    <th className="px-6 py-3">Planned</th>
+                    <th className="px-6 py-3">Completed</th>
+                    <th className="px-6 py-3">On-Time</th>
+                    <th className="px-6 py-3">Avg Delay</th>
+                    <th className="px-6 py-3">Efficiency</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200/50 dark:divide-gray-700/50">
+                  {performance?.map(p => (
+                    <tr key={p.routeId} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+                      <td className="px-6 py-3 font-medium">{p.routeName}</td>
+                      <td className="px-6 py-3">{p.salesRepName}</td>
+                      <td className="px-6 py-3">{p.plannedVisits}</td>
+                      <td className="px-6 py-3">{p.completedVisits}</td>
+                      <td className="px-6 py-3">{p.onTimeVisits}</td>
+                      <td className="px-6 py-3">{p.averageDelay}m</td>
+                      <td className="px-6 py-3">{p.efficiency}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         )}

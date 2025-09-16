@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuthStore } from '@/store/authStore';
@@ -11,33 +11,34 @@ import ErrorBoundary from '@/components/ui/error-boundary';
 
 // Layout Components
 import Layout from '@/components/layout/Layout';
-import LoginPage from '@/pages/auth/LoginPage';
 
-// Page Components
-import Dashboard from '@/pages/Dashboard';
-import CustomerList from '@/pages/customers/CustomerList';
-import CustomerDetail from '@/pages/customers/CustomerDetail';
-import ProductList from '@/pages/products/ProductList';
-import OrderList from '@/pages/orders/OrderList';
-import NewOrder from '@/pages/orders/NewOrder';
-import OrderDetail from '@/pages/orders/OrderDetail';
-import VanStock from '@/pages/inventory/VanStock';
-import DepotStock from '@/pages/inventory/DepotStock';
-import VanSales from '@/pages/van-sales/VanSales';
-import ReturnsList from '@/pages/returns/ReturnsList';
-import NewReturn from '@/pages/returns/NewReturn';
-import ReturnDetail from '@/pages/returns/ReturnDetail';
-import ReturnsAnalytics from '@/pages/returns/ReturnsAnalytics';
-import PaymentList from '@/pages/payments/PaymentList';
-import NewPayment from '@/pages/payments/NewPayment';
-import PromotionList from '@/pages/promotions/PromotionList';
-import RouteManagement from '@/pages/routes/RouteManagement';
-import JourneyDetail from '@/pages/routes/JourneyDetail';
-import AssetList from '@/pages/assets/AssetList';
-import AssetAudit from '@/pages/assets/AssetAudit';
-import CompetitorIntelligence from '@/pages/competitor/CompetitorIntelligence';
-import NewCompetitorEntry from '@/pages/competitor/NewCompetitorEntry';
-import Reports from '@/pages/reports/Reports';
+// Lazy-loaded Page Components (route-level code splitting)
+const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
+const Dashboard = lazy(() => import('@/pages/Dashboard'));
+const CustomerList = lazy(() => import('@/pages/customers/CustomerList'));
+const CustomerDetail = lazy(() => import('@/pages/customers/CustomerDetail'));
+const ProductList = lazy(() => import('@/pages/products/ProductList'));
+const OrderList = lazy(() => import('@/pages/orders/OrderList'));
+const NewOrder = lazy(() => import('@/pages/orders/NewOrder'));
+const OrderDetail = lazy(() => import('@/pages/orders/OrderDetail'));
+const VanStock = lazy(() => import('@/pages/inventory/VanStock'));
+const DepotStock = lazy(() => import('@/pages/inventory/DepotStock'));
+const VanSales = lazy(() => import('@/pages/van-sales/VanSales'));
+const ReturnsList = lazy(() => import('@/pages/returns/ReturnsList'));
+const NewReturn = lazy(() => import('@/pages/returns/NewReturn'));
+const ReturnDetail = lazy(() => import('@/pages/returns/ReturnDetail'));
+const ReturnsAnalytics = lazy(() => import('@/pages/returns/ReturnsAnalytics'));
+const PaymentList = lazy(() => import('@/pages/payments/PaymentList'));
+const NewPayment = lazy(() => import('@/pages/payments/NewPayment'));
+const PromotionList = lazy(() => import('@/pages/promotions/PromotionList'));
+const RouteManagement = lazy(() => import('@/pages/routes/RouteManagement'));
+const NewRoute = lazy(() => import('@/pages/routes/NewRoute'));
+const JourneyDetail = lazy(() => import('@/pages/routes/JourneyDetail'));
+const AssetList = lazy(() => import('@/pages/assets/AssetList'));
+const AssetAudit = lazy(() => import('@/pages/assets/AssetAudit'));
+const CompetitorIntelligence = lazy(() => import('@/pages/competitor/CompetitorIntelligence'));
+const NewCompetitorEntry = lazy(() => import('@/pages/competitor/NewCompetitorEntry'));
+const Reports = lazy(() => import('@/pages/reports/Reports'));
 
 import './App.css';
 
@@ -107,7 +108,8 @@ function App() {
           <ToastProvider>
             <Router>
               <div className="App">
-                <Routes>
+                <Suspense fallback={null}>
+                  <Routes>
                   {/* Public Routes */}
                   <Route
                     path="/login"
@@ -124,10 +126,11 @@ function App() {
                     element={
                       <ProtectedRoute>
                         <Layout>
-                          <Routes>
-                            {/* Dashboard */}
-                            <Route path="/dashboard" element={<Dashboard />} />
-                            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                          <Suspense fallback={null}>
+                            <Routes>
+                              {/* Dashboard */}
+                              <Route path="/dashboard" element={<Dashboard />} />
+                              <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
                             {/* Customers */}
                             <Route path="/customers" element={<CustomerList />} />
@@ -164,6 +167,7 @@ function App() {
 
                             {/* Routes & Journey */}
                             <Route path="/routes" element={<RouteManagement />} />
+                            <Route path="/routes/new" element={<NewRoute />} />
                             <Route path="/routes/:id/journey" element={<JourneyDetail />} />
 
                             {/* Assets (POSM) */}
@@ -178,13 +182,15 @@ function App() {
                             <Route path="/reports" element={<Reports />} />
 
                             {/* Catch all - redirect to dashboard */}
-                            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-                          </Routes>
+                              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                            </Routes>
+                          </Suspense>
                         </Layout>
                       </ProtectedRoute>
                     }
                   />
-                </Routes>
+                  </Routes>
+                </Suspense>
               </div>
             </Router>
           </ToastProvider>

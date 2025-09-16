@@ -157,6 +157,7 @@ export const mockRoutes: Route[] = [
     actualEndTime: '16:30',
     frequency: 'daily',
     status: 'in_progress',
+    isActive: true,
     routeDate: '2024-01-16',
     totalDistance: 25.5,
     estimatedDuration: 480,
@@ -177,6 +178,7 @@ export const mockRoutes: Route[] = [
     actualStartTime: '09:10',
     frequency: 'weekly',
     status: 'in_progress',
+    isActive: true,
     routeDate: '2024-01-16',
     totalDistance: 18.2,
     estimatedDuration: 420,
@@ -197,6 +199,7 @@ export const mockRoutes: Route[] = [
     actualEndTime: '14:45',
     frequency: 'bi_weekly',
     status: 'completed',
+    isActive: false,
     routeDate: '2024-01-15',
     totalDistance: 32.1,
     estimatedDuration: 390,
@@ -216,6 +219,7 @@ export const mockRoutes: Route[] = [
     plannedEndTime: '18:00',
     frequency: 'weekly',
     status: 'scheduled',
+    isActive: true,
     routeDate: '2024-01-17',
     totalDistance: 28.7,
     estimatedDuration: 450,
@@ -337,17 +341,17 @@ export const mockRoutePerformance: RoutePerformance[] = [
 
 // Mock Route Analytics
 export const mockRouteAnalytics: RouteAnalytics = {
-  totalRoutes: 4,
-  activeRoutes: 2,
-  completedRoutes: 1,
-  onTimePercentage: 67,
-  averageDelay: 9.2,
-  totalDistanceCovered: 76.8,
-  totalVisitsCompleted: 6,
-  totalVisitsPlanned: 9,
-  efficiency: 82,
-  topPerformingSalesRep: 'Dawit Tekle',
-  mostDelayedRoute: 'Northern District Route'
+  totalRoutes: 0,
+  activeRoutes: 0,
+  completedRoutes: 0,
+  onTimePercentage: 0,
+  averageDelay: 0,
+  totalDistanceCovered: 0,
+  totalVisitsCompleted: 0,
+  totalVisitsPlanned: 0,
+  efficiency: 0,
+  topPerformingSalesRep: '',
+  mostDelayedRoute: ''
 };
 
 // Mock Visit Locations for Map
@@ -454,7 +458,44 @@ export const getRoutePerformance = async (): Promise<RoutePerformance[]> => {
 
 export const getRouteAnalytics = async (): Promise<RouteAnalytics> => {
   await new Promise(resolve => setTimeout(resolve, 350));
-  return mockRouteAnalytics;
+  const totalRoutes = mockRoutes.length;
+  const lifecycle = (r: Route): 'scheduled' | 'active' | 'inactive' =>
+    (r.status === 'scheduled' || r.status === 'in_progress') ? 'scheduled' : (r.isActive ? 'active' : 'inactive');
+  const activeRoutes = mockRoutes.filter(r => lifecycle(r) === 'active').length;
+  const completedRoutes = mockRoutes.filter(r => r.status === 'completed').length;
+
+  const totalDistanceCovered = mockRoutes.reduce((sum, r) => sum + (r.totalDistance || 0), 0);
+  const totalVisitsPlanned = mockRoutes.reduce((sum, r) => sum + (r.customers?.length || 0), 0);
+  const totalVisitsCompleted = mockRoutes.reduce((sum, r) => sum + (r.customers?.filter(c => c.visitStatus === 'completed').length || 0), 0);
+
+  const totalJT = mockJourneyTracking.length;
+  const onTimeCount = mockJourneyTracking.filter(j => j.status === 'on_time' || j.status === 'completed' || j.status === 'early').length;
+  const onTimePercentage = totalJT > 0 ? Math.round((onTimeCount / totalJT) * 100) : 0;
+
+  const delays = mockJourneyTracking.map(j => Math.max(0, j.deviation)).filter(n => typeof n === 'number');
+  const averageDelay = delays.length > 0 ? Math.round((delays.reduce((a, b) => a + b, 0) / delays.length) * 10) / 10 : 0;
+
+  const efficiency = totalRoutes > 0
+    ? Math.round((mockRoutes.reduce((sum, r) => sum + (r.completionPercentage || 0), 0) / totalRoutes))
+    : 0;
+
+  const topPerformingSalesRep = [...mockSalesReps].sort((a, b) => (b.completedVisits || 0) - (a.completedVisits || 0))[0]?.name || '';
+  const mostDelayedRouteEntry = [...mockJourneyTracking].sort((a, b) => (b.deviation || 0) - (a.deviation || 0))[0];
+  const mostDelayedRoute = mostDelayedRouteEntry?.routeName || '';
+
+  return {
+    totalRoutes,
+    activeRoutes,
+    completedRoutes,
+    onTimePercentage,
+    averageDelay,
+    totalDistanceCovered: Math.round(totalDistanceCovered * 10) / 10,
+    totalVisitsCompleted,
+    totalVisitsPlanned,
+    efficiency,
+    topPerformingSalesRep,
+    mostDelayedRoute
+  };
 };
 
 export const getVisitLocations = async (routeId?: string): Promise<VisitLocation[]> => {
@@ -480,6 +521,7 @@ export const createRoute = async (routeData: Partial<Route>): Promise<Route> => 
     plannedEndTime: routeData.plannedEndTime || '17:00',
     frequency: routeData.frequency || 'daily',
     status: 'draft',
+    isActive: routeData.isActive ?? true,
     routeDate: routeData.routeDate || new Date().toISOString().split('T')[0],
     totalDistance: routeData.totalDistance || 0,
     estimatedDuration: routeData.estimatedDuration || 480,
@@ -487,21 +529,56 @@ export const createRoute = async (routeData: Partial<Route>): Promise<Route> => 
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };
+  // Persist into mock list so it appears in UI
+  mockRoutes.unshift(newRoute);
   return newRoute;
 };
 
 export const updateRoute = async (routeId: string, routeData: Partial<Route>): Promise<Route> => {
   await new Promise(resolve => setTimeout(resolve, 600));
-  const existingRoute = mockRoutes.find(route => route.id === routeId);
-  if (!existingRoute) {
+  const index = mockRoutes.findIndex(route => route.id === routeId);
+  if (index === -1) {
     throw new Error('Route not found');
   }
-  return {
-    ...existingRoute,
+  const updated: Route = {
+    ...mockRoutes[index],
     ...routeData,
     updatedAt: new Date().toISOString()
   };
+  mockRoutes[index] = updated;
+  return updated;
 };
+
+// Removed legacy approval helpers
+
+// Toggle active/inactive state
+export const setRouteActive = async (routeId: string, isActive: boolean) => {
+  return updateRoute(routeId, { isActive });
+};
+
+// Schedule/Unschedule helpers (map to existing status field)
+export const scheduleRoute = async (routeId: string) => {
+  return updateRoute(routeId, { status: 'scheduled' });
+};
+
+export const unscheduleRoute = async (routeId: string) => {
+  // Move route back to a non-scheduled editable state
+  return updateRoute(routeId, { status: 'draft' });
+};
+
+export const startRoute = async (routeId: string) => {
+  return updateRoute(routeId, { status: 'in_progress', actualStartTime: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+};
+
+export const completeRoute = async (routeId: string) => {
+  return updateRoute(routeId, { status: 'completed', completionPercentage: 100, actualEndTime: new Date().toISOString() });
+};
+
+export const cancelRoute = async (routeId: string) => {
+  return updateRoute(routeId, { status: 'cancelled' });
+};
+
+// Removed legacy approval helpers
 
 export const deleteRoute = async (routeId: string): Promise<void> => {
   await new Promise(resolve => setTimeout(resolve, 400));
